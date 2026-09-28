@@ -1,7 +1,7 @@
 override_id,config,name,overrides
 ts_ldm,train,ts_ldm,first_stage_model.ckpt_path='/mnt/beegfs/home/cesar.vilca/projects/minerva-abaporu/Minerva-Dev-Container/Minerva-Exps/benchmarks/experiments/ldm-representations-seed-42/seed-42-autoencoder-train/logs/id_642cf69bc718/final/checkpoints/best.ckpt'
 
-ts-ldm_freeze_t0_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=3 fc_input_dim=512
-ts-ldm_freeze_t0_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=6 fc_input_dim=512
-ts-ldm_freeze_t0_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=9 fc_input_dim=384
-ts-ldm_freeze_t0_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=11 fc_input_dim=512
+ts-ldm_freeze_t0_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=3 fc_input_dim=512
+ts-ldm_freeze_t0_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=6 fc_input_dim=512
+ts-ldm_freeze_t0_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=9 fc_input_dim=384
+ts-ldm_freeze_t0_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=11 fc_input_dim=512

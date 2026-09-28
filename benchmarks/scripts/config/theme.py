@@ -74,7 +74,8 @@ def technique_palette(*, finetuning="Full Finetune", overrides=None) -> dict:
         raise ValueError("finetuning must be 'Freeze' or 'Full Finetune'")
     colors = dict(FREEZE_COLORS if finetuning == "Freeze" else TECHNIQUE_COLORS)
     for name, color in (overrides or {}).items():
-        label = "VAE_LDM" if name == "VAE_LDM" else MODEL_LABELS[model_id(name)]
+        key = model_id(name)
+        label = "VAE_LDM" if key == "ts_ldm_vae" else MODEL_LABELS[key]
         colors[label] = color
     return colors
 

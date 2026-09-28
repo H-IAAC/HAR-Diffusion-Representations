@@ -1,11 +1,11 @@
 override_id,config,name,overrides
-diffwave_freeze_t0_enc1_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_res_layer=7 return_skip=False
-diffwave_freeze_t0_enc2_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_res_layer=14 return_skip=False
-diffwave_freeze_t0_enc3_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_res_layer=22 return_skip=False
-diffwave_freeze_t0_enc4_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_res_layer=29 return_skip=False
+diffwave_freeze_t0_enc1_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=7 return_skip=False
+diffwave_freeze_t0_enc2_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=14 return_skip=False
+diffwave_freeze_t0_enc3_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=22 return_skip=False
+diffwave_freeze_t0_enc4_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=29 return_skip=False
 
-diffwave_freeze_t799_enc1_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_res_layer=7 return_skip=False
-diffwave_freeze_t799_enc2_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_res_layer=14 return_skip=False
-diffwave_freeze_t799_enc3_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_res_layer=22 return_skip=False
-diffwave_freeze_t799_enc4_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_res_layer=29 return_skip=False
+diffwave_freeze_t799_enc1_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=799 pass_strategy='double' target_block=7 return_skip=False
+diffwave_freeze_t799_enc2_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=799 pass_strategy='double' target_block=14 return_skip=False
+diffwave_freeze_t799_enc3_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=799 pass_strategy='double' target_block=22 return_skip=False
+diffwave_freeze_t799_enc4_double,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=799 pass_strategy='double' target_block=29 return_skip=False
 

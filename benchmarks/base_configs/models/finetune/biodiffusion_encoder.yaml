@@ -1,8 +1,8 @@
 class_path: utils.DiffusionSupervisedModel
 init_args:
-  target_time_step: null
+  diffusion_timestep: null
   target_block: null
-  pass_strategy: 'single'
+  pass_strategy: single
   freeze_backbone: false
   fc_input_dim: null
   flatten: true
@@ -32,8 +32,6 @@ init_args:
   loss_fn:
     class_path: torch.nn.CrossEntropyLoss
 
-  flatten: true
-
   train_metrics:
     acc:
       class_path: torchmetrics.Accuracy
@@ -54,4 +52,3 @@ init_args:
       init_args:
         num_classes: 6
         task: "multiclass"
-

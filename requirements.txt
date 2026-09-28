@@ -16,6 +16,9 @@ kaleido==0.2.1
 # Plot styles
 scienceplots
 
+# DiffusionTS (Minerva optional dependency)
+ema-pytorch
+
 # Execution planning (execution_planner.py)
 pandasql==0.7.3
 networkx==3.6.1

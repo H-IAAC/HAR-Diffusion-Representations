@@ -1,7 +1,6 @@
 class_path: minerva.models.ssl.biodiffusion.BioDiffusion
 init_args:
   schedule_type: "cosine"
-  synth_data_path: "synth_data_path"
   n_timesteps: 60
   channels: 6
   signal_padding: 4

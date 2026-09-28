@@ -20,8 +20,8 @@ class DiffusionSupervisedModel(SimpleSupervisedModel):
 
     This model adapts a DiffWave encoder to a standard
     supervised classification/regression setting. It exposes configuration
-    parameters for feature extraction — `target_time_step`, `target_res_layer`,
-    `return_skip`, and `pass_strategy` — and integrates them into the forward
+    parameters for feature extraction — `diffusion_timestep`, `target_block`,
+    and `pass_strategy` — and integrates them into the forward
     pass of the backbone. The extracted embedding is optionally flattened,
     passed through an adapter MLP, and finally projected by a fully-connected
     classification head.
@@ -36,17 +36,13 @@ class DiffusionSupervisedModel(SimpleSupervisedModel):
           - `adapter`: optional MLP placed between encoder and fc
           - `flatten`: bool, whether to flatten encoder outputs
           - loss function and metric configs
-    target_time_step : int, optional
+    diffusion_timestep : int, optional
         Diffusion timestep t forwarded to the backbone. Controls which
         denoising depth the representation is extracted from. Default is 0
         (cleanest representation).
-    target_res_layer : int or None, optional
-        If not None, the encoder returns the residual activation at this layer.
-        If None, the encoder returns the final residual output or skip vector
-        depending on other flags.
-    return_skip : bool, optional
-        If True, the encoder returns the pooled skip-connection vector instead
-        of the residual activation. Default is False.
+    target_block : int or None, optional
+        Encoder layer or block to extract. If None, uses the native encoder
+        default. Block numbering depends on the diffusion architecture.
     pass_strategy : str, optional
         Strategy for forward processing iterations. Values of "double" trigger a
         double-pass mechanism (full denoising followed by timestep 0 feature extraction).
@@ -54,58 +50,56 @@ class DiffusionSupervisedModel(SimpleSupervisedModel):
     flatten : bool, optional,
         If True, the encoder output is flattened before being passed to the adapter
         or classification head. Default is False.
-    fc_input_dim : int
-        Input dimension for the final classification/regression head. 
-        This should match the output dimension of the encoder (or adapter if used).
+    fc_input_dim : int, optional
+        Input dimension for the MLP. When supplied, only its first linear layer
+        is resized; the hidden and output layers remain as defined in the YAML.
     """
     def __init__(
         self,
         *args,
-        target_time_step: int = 0,
-        target_res_layer: Optional[int] = None,
-        return_skip: bool = False,
+        diffusion_timestep: int = 0,
+        target_block: Optional[int] = None,
         pass_strategy: str = "single",
         flatten: bool = False,
-        fc_input_dim: int,
+        fc_input_dim: Optional[int] = None,
         **kwargs,
     ):
         super(DiffusionSupervisedModel, self).__init__(*args, **kwargs)
-        self.target_time_step = target_time_step
-        self.target_res_layer = target_res_layer
-        self.return_skip = return_skip
+        self.diffusion_timestep = diffusion_timestep
+        self.target_block = target_block
         self.pass_strategy = pass_strategy
         self.flatten = flatten
+        # Preserve the YAML's hidden/output layers while adapting the input width.
+        if fc_input_dim is not None and isinstance(self.fc, MLP):
+            first = self.fc[0]
+            if first.in_features != fc_input_dim:
+                self.fc[0] = nn.Linear(fc_input_dim, first.out_features, bias=first.bias is not None)
         if isinstance(self.backbone, DiffWave):
             self.backbone: DiffWaveEncoder  = DiffWaveEncoder(
                 backbone=self.backbone,
-                target_time_step=target_time_step,
-                target_res_layer=target_res_layer,
-                return_skip=return_skip,
+                diffusion_timestep=diffusion_timestep,
+                target_block=target_block,
                 pass_strategy=pass_strategy,
                 flatten=flatten
             )      
         elif isinstance(self.backbone, BioDiffusion):
             self.backbone = BioDiffusionEncoder(
                 backbone=self.backbone,
-                target_time_step=self.target_time_step,
+                diffusion_timestep=self.diffusion_timestep,
                 target_block=self.target_block,
                 pass_strategy=self.pass_strategy,
                 flatten=self.flatten
             )
     
-            # Final Classification/Regression head
-            self.fc = MLP([fc_input_dim, 128, 6])
         elif isinstance(self.backbone, TSLatentDiffusion):
             self.backbone = TSLatentDiffusionEncoder(
                 backbone=self.backbone,
-                target_time_step=self.target_time_step,
+                diffusion_timestep=self.diffusion_timestep,
                 target_block=self.target_block,
                 pass_strategy=self.pass_strategy,
                 flatten=self.flatten
             )
     
-            # Final Classification/Regression head
-            self.fc = MLP([fc_input_dim, 128, 6])
         else:
             raise ValueError(f"Unsupported backbone type: {type(self.backbone)}")
         
@@ -154,4 +148,3 @@ class DiffusionSupervisedModel(SimpleSupervisedModel):
         x, y = batch
         y_hat = self.forward(x)
         return y_hat
-

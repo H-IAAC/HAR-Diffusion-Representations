@@ -1,8 +1,8 @@
 class_path: utils.DiffusionSupervisedModel
 init_args:
-  target_time_step: 0
+  diffusion_timestep: 0
   target_block: null
-  pass_strategy: 'single'
+  pass_strategy: single
   flatten: true
   fc_input_dim: null 
 
@@ -39,7 +39,7 @@ init_args:
               
           # Nested Autoencoder
           first_stage_model:
-            class_path: diffusion.nets.ts_ldm.AutoencoderKL1d
+            class_path: minerva.models.nets.time_series.ts_ldm.AutoencoderKL1d
             init_args:
               ddconfig:
                 double_z: true

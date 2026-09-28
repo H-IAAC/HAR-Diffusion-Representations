@@ -1,9 +1,8 @@
 class_path: utils.DiffusionSupervisedModel
 init_args:
-  target_time_step: null
-  target_res_layer: null
-  return_skip: False
-  pass_strategy: 'single'
+  diffusion_timestep: null
+  target_block: null
+  pass_strategy: single
   freeze_backbone: False
   backbone:
     class_path: minerva.models.loaders.FromPretrained

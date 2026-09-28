@@ -18,8 +18,8 @@ init_args:
           conv_params: [1,0] # (kernel, padding)
           max_len: 60
           diffusion_timestep: null
-          diffusion_encoder_blocks: null
-          diffusion_strategy: null
+          target_block: null
+          pass_strategy: single
           diffusion_use_t_and_s: null
       ckpt_path: null   # (???) It will be overwritten by execution dinamically
       filter_keys: ["^model"]
@@ -29,7 +29,7 @@ init_args:
   fc:
     class_path: minerva.models.nets.mlp.MLP
     init_args:
-      layer_sizes: [720, 128, 6]
+      layer_sizes: [5760, 128, 6]
   loss_fn: 
     class_path: torch.nn.CrossEntropyLoss
   flatten: True
@@ -51,5 +51,3 @@ init_args:
       init_args:
         num_classes: 6
         task: "multiclass"
-
-
