@@ -1,0 +1,10 @@
+override_id,data_module,view,dataset,partition,name,overrides
+multimodal_samples_001,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=1 batch_size=64 drop_last=False num_workers=1"
+multimodal_samples_005,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=5 batch_size=64 drop_last=False num_workers=1"
+multimodal_samples_010,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=10 batch_size=64 drop_last=False num_workers=1"
+multimodal_samples_025,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=25 batch_size=64 drop_last=False num_workers=1"
+multimodal_samples_050,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=50 batch_size=64 drop_last=False num_workers=1"
+multimodal_samples_100,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=100 batch_size=64 drop_last=False num_workers=1"
+multimodal_samples_200,ts_ldm,daghar_standardized_balanced,*,train,*,"seed=42 samples_per_class=200 batch_size=64 drop_last=False num_workers=1"
+multimodal_perc_100,ts_ldm,daghar_standardized_balanced,*,*,*,"seed=42 data_percentage=1.0 batch_size=64 drop_last=False num_workers=1"
+for_latent_diffusion_pretrain,ts_ldm,for_pretrain,*,*,*,"seed=42 batch_size=64 drop_last=True num_workers=1"

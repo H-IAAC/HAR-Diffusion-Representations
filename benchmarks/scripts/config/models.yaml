@@ -1,0 +1,26 @@
+# Download locations only. Architecture definitions stay in base_configs/models;
+# MLP dimensions stay in constants.py. No downloads happen when loading this file.
+# Register the actual pretrained weights by dataset and seed, for example:
+#   checkpoint_urls:
+#     KH:
+#       42: "https://your-host/path/to/checkpoint.ckpt"
+# MOCKS: replace RECORD_ID and each example filename with the published values.
+# Copy the dataset/seed entries for other checkpoints. null is also accepted
+# for an unpublished checkpoint. The resolver rejects RECORD_ID placeholders.
+models:
+  diffwave:
+    checkpoint_urls:
+      KH:
+        42: "https://zenodo.org/records/RECORD_ID/files/diffwave-KH-seed-42.ckpt?download=1"
+  biodiffusion:
+    checkpoint_urls:
+      KH:
+        42: "https://zenodo.org/records/RECORD_ID/files/biodiffusion-KH-seed-42.ckpt?download=1"
+  diffusionts:
+    checkpoint_urls:
+      KH:
+        42: "https://zenodo.org/records/RECORD_ID/files/diffusionts-KH-seed-42.ckpt?download=1"
+  ldm:
+    checkpoint_urls:
+      KH:
+        42: "https://zenodo.org/records/RECORD_ID/files/ldm-KH-seed-42.ckpt?download=1"

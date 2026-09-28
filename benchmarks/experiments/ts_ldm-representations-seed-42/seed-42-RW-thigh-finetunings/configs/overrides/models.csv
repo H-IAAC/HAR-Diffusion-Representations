@@ -1,0 +1,221 @@
+override_id,config,name,overrides
+ldm_freeze_t0_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t0_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t0_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t0_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=0 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t99_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t99_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t99_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t99_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t199_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t199_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t199_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t199_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t299_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t299_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t299_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t299_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t399_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t399_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t399_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t399_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t499_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t499_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t499_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t499_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t599_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t599_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t599_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t599_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=11 fc_input_dim=512
+
+
+ldm_freeze_t699_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t699_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t699_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t699_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t799_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t799_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t799_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t799_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t899_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t899_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t899_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t899_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t999_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_freeze_t999_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_freeze_t999_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_freeze_t999_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_freeze_t0_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t0_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t0_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t0_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t99_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t99_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t99_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t99_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t199_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t199_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t199_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t199_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t299_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t299_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t299_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t299_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t399_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t399_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t399_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t399_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t499_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t499_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t499_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t499_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t599_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t599_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t599_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t599_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t699_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t699_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t699_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t699_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t799_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t799_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t799_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t799_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t899_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t899_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t899_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t899_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_freeze_t999_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_freeze_t999_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_freeze_t999_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_freeze_t999_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=True learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t0_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t0_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t0_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t0_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t99_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t99_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t99_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t99_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t199_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t199_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t199_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t199_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t299_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t299_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t299_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t299_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t399_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t399_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t399_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t399_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t499_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t499_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t499_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t499_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t599_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t599_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t599_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t599_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t699_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t699_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t699_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t699_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t799_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t799_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t799_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t799_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t899_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t899_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t899_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t899_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t999_enc1_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t999_enc2_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t999_enc3_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t999_enc4_single,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='single' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t0_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t0_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t0_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t0_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=1 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t99_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t99_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t99_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t99_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=99 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t199_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t199_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t199_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t199_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=199 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t299_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t299_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t299_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t299_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=299 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t399_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t399_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t399_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t399_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=399 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t499_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t499_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t499_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t499_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=499 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t599_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t599_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t599_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t599_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=599 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t699_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t699_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t699_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t699_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=699 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t799_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t799_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t799_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t799_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=799 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t899_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t899_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t899_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t899_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=899 pass_strategy='double' target_block=11 fc_input_dim=512
+
+ldm_fullfinetune_t999_enc1_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=3 fc_input_dim=512
+ldm_fullfinetune_t999_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=6 fc_input_dim=512
+ldm_fullfinetune_t999_enc3_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=9 fc_input_dim=384
+ldm_fullfinetune_t999_enc4_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 target_time_step=999 pass_strategy='double' target_block=11 fc_input_dim=512

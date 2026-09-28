@@ -1,0 +1,57 @@
+class_path: utils.DiffusionSupervisedModel
+init_args:
+  target_time_step: null
+  target_block: null
+  pass_strategy: 'single'
+  freeze_backbone: false
+  fc_input_dim: null
+  flatten: true
+  
+  backbone:
+    class_path: minerva.models.loaders.FromPretrained
+    init_args:
+      model:
+        class_path: minerva.models.ssl.biodiffusion.BioDiffusion
+        init_args:
+          schedule_type: "cosine"
+          n_timesteps: 60
+          channels: 6
+          signal_padding: 4
+          model:
+            class_path: minerva.models.nets.time_series.biodiffusion.Unet1D_cls_free
+            init_args:
+              dim: 32
+              num_classes: 6
+              channels: 6
+
+  fc:
+    class_path: minerva.models.nets.mlp.MLP
+    init_args:
+      layer_sizes: [256, 128, 6]
+
+  loss_fn:
+    class_path: torch.nn.CrossEntropyLoss
+
+  flatten: true
+
+  train_metrics:
+    acc:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        task: "multiclass"
+        num_classes: 6
+
+  val_metrics:
+    acc:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        task: "multiclass"
+        num_classes: 6
+        
+  test_metrics:
+    accuracy:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        num_classes: 6
+        task: "multiclass"
+

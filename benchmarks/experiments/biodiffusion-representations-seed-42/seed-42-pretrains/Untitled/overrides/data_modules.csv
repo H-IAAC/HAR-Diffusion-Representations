@@ -1,0 +1,2 @@
+override_id,data_module,view,dataset,partition,name,overrides
+for_biodiffusion_pretrain,biodiffusion,for_pretrain,*,*,*,"batch_size=64 drop_last=True"

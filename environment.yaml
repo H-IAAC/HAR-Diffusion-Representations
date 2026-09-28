@@ -1,0 +1,11 @@
+# Run from the repository root:
+#   conda env create -f environment.yaml
+#   conda activate har_diff_env
+name: har_diff_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt

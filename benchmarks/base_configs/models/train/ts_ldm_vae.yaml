@@ -1,0 +1,17 @@
+class_path: minerva.models.nets.time_series.ts_ldm.AutoencoderKL1d
+init_args:
+  ddconfig:
+    double_z: true
+    z_channels: 8
+    resolution: 64
+    in_channels: 6
+    out_ch: 6
+    ch: 64
+    ch_mult: [1, 2]
+    num_res_blocks: 2
+    attn_resolutions: [32]
+    dropout: 0.2
+  embed_dim: 8
+  lr: 0.0001
+  kl_weight: 0.0001
+  original_length: 60

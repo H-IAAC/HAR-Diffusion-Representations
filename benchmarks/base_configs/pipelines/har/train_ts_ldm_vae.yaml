@@ -1,0 +1,38 @@
+model: null
+trainer:
+  class_path: lightning.Trainer
+  init_args:
+    accelerator: gpu
+    devices: 1
+    strategy: auto
+    max_steps: -1
+    max_epochs: 300          # Number of epochs to train.
+    benchmark: True
+    log_every_n_steps: 100
+    logger:
+      class_path: lightning.pytorch.loggers.CSVLogger
+      init_args:
+        flush_logs_every_n_steps: 1
+        save_dir: null     
+        name: null          
+        version: null       
+    callbacks:
+    - class_path: lightning.pytorch.callbacks.EarlyStopping
+      init_args:
+        monitor: val_rec_loss
+        patience: 100
+        mode: min
+        verbose: true
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        monitor: val_rec_loss
+        mode: min
+        save_top_k: 1
+        dirpath: null    
+        save_last: true           
+        filename: best
+    deterministic: warn
+run:
+  task: fit
+  data: null    
+  ckpt_path: null

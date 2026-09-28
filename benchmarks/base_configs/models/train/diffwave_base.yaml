@@ -1,0 +1,16 @@
+class_path: minerva.models.ssl.diffwave.DiffWave
+init_args:
+  in_channels: 6
+  res_channels: 64 # 256
+  skip_channels: 64 # 256
+  out_channels: 6
+  num_res_layers: 30 # 36
+  dilation_cycle: 10 # 12
+  diffusion_step_embed_dim_in: 128
+  diffusion_step_embed_dim_mid: 512
+  diffusion_step_embed_dim_out: 512
+  learning_rate: 2.0e-4
+  T: 1000
+  beta_0: 0.0001
+  beta_T: 0.02
+  conditional: False

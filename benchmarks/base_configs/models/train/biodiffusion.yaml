@@ -1,0 +1,14 @@
+class_path: minerva.models.ssl.biodiffusion.BioDiffusion
+init_args:
+  schedule_type: "cosine"
+  synth_data_path: "synth_data_path"
+  n_timesteps: 60
+  channels: 6
+  signal_padding: 4
+  conditional: false
+  model:
+    class_path: minerva.models.nets.time_series.biodiffusion.Unet1D_cls_free
+    init_args:
+      dim: 32      
+      num_classes: 6
+      channels: 6

@@ -1,0 +1,2 @@
+execution/id,model/config,model/name,model/override_id,data/data_module,data/view,data/dataset,data/partition,data/name,data/override_id,pipeline/task,pipeline/name,pipeline/override_id,backbone/load_from_id,ckpt/resume
+train_ts_ldm_autoencoder_f2_all,train,ts_ldm_vae,,ts_ldm,for_autoencoder,all,train,,for_ts_ldm_autoencoder_train,har,train_ts_ldm_vae,train_for_300_epochs,,

@@ -1,0 +1,49 @@
+model: null
+trainer:
+  class_path: lightning.Trainer
+  init_args:
+    accelerator: gpu
+    devices: 1
+    strategy: auto
+    max_steps: 1000001
+    max_epochs: -1          # Number of epochs to train.
+    benchmark: True
+    log_every_n_steps: 100
+    check_val_every_n_epoch: 50
+    logger:
+      class_path: lightning.pytorch.loggers.CSVLogger
+      init_args:
+        flush_logs_every_n_steps: 1
+        save_dir: null      # (???) It will be overwritten dinamically (log_dir, from schemas.py)
+        name: null          # (???) It will be overwritten dinamically (execution/uid, from CSV)
+        version: null       # (???) It will be overwritten dinamically (version_name, from schemas.py)
+    callbacks:
+    - class_path: minerva.callback.specific_checkpoint_callback.SpecificCheckpointCallback
+      init_args:
+        # specific_steps: [100000, 200000, 300000, 400000, 500000, 600000, 700000, 800000, 900000, 1000000]
+        specific_epochs: [-1]
+        specific_steps:
+        - start: 1000
+          step: 1000
+          stop: 10000
+        - start: 10000
+          step: 10000
+          stop: 100000
+        - start: 100000
+          step: 100000
+          stop: 1000001
+        save_last: False
+    
+    - class_path: minerva.callback.synthetic_data_fid_callback.SyntheticDataFIDCallback
+      init_args:
+        sampling_method: sample
+        sample_size_arg: batch_size
+        sample_kwargs:
+          use_ema: true
+          verbose: false
+        save_plot: true
+    deterministic: warn
+run:
+  task: fit
+  data: null         
+  ckpt_path: null    

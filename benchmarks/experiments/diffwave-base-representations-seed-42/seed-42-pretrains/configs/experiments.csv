@@ -1,0 +1,7 @@
+execution/id,model/config,model/name,model/override_id,data/data_module,data/view,data/dataset,data/partition,data/name,data/override_id,pipeline/task,pipeline/name,pipeline/override_id,backbone/load_from_id,ckpt/resume
+pretrain_diffwave_kuhar,train,diffwave_base,,diffwave,for_pretrain,kuhar,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
+pretrain_diffwave_uci,train,diffwave_base,,diffwave,for_pretrain,uci,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
+pretrain_diffwave_motionsense,train,diffwave_base,,diffwave,for_pretrain,motionsense,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
+pretrain_diffwave_wisdm,train,diffwave_base,,diffwave,for_pretrain,wisdm,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
+pretrain_diffwave_rw_thigh,train,diffwave_base,,diffwave,for_pretrain,rw_thigh,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
+pretrain_diffwave_rw_waist,train,diffwave_base,,diffwave,for_pretrain,rw_waist,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
