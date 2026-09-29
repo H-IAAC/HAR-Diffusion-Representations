@@ -40,10 +40,8 @@ echo -e "set -g default-terminal \"screen-256color\"\nset -g mouse on\nbind e se
 # bash prompt: short directory instead of full path
 sed -i '/^\s*PS1.*\\w/s/\\w/\\W/g' ~/.bashrc
 
-# Convenience symlinks for shared data/runs (if mounted)
-if [ -d "/workspaces/shared/data" ]; then
-    ln -sf "/workspaces/shared/data" /workspaces/har-diffusion-representations/data
-fi
+# data/ is mounted at /workspaces/data by devcontainer.json.
+# Convenience symlink for shared runs (if mounted)
 if [ -d "/workspaces/shared/runs" ]; then
     ln -sf "/workspaces/shared/runs" /workspaces/har-diffusion-representations/shared_runs
 fi

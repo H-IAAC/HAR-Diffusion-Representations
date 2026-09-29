@@ -1,6 +1,6 @@
 class_path: minerva.data.data_modules.har.MultiModalHARSeriesDataModule
 init_args:
-  data_path: "/workspaces/data/daghar/standardized_view/RealWorld_waist/"
+  data_path: "/home/cesar.vilca/projects/diffusion_paper_code/HAR-Diffusion-Representations/data/daghar/standardized_view/RealWorld_waist/"
   feature_prefixes: ["accel-x", "accel-y", "accel-z", "gyro-x", "gyro-y", "gyro-z"]
   label: "standard activity code"
   features_as_channels: True

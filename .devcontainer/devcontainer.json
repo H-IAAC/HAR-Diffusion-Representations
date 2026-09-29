@@ -1,12 +1,13 @@
 {
     "workspaceFolder": "/workspaces/har-diffusion-representations",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/har-diffusion-representations,type=bind",
     "containerUser": "vscode",
     "build": {
         "dockerfile": "Dockerfile"
     },
     "postStartCommand": "/workspaces/har-diffusion-representations/.devcontainer/post_start.sh",
     "mounts": [
-        "source=/home/shared,target=/workspaces/har-diffusion-representations/shared_data,type=bind,consistency=cached"
+        "source=${localWorkspaceFolder}/data,target=/workspaces/data,type=bind"
     ],
     "customizations": {
         "vscode": {

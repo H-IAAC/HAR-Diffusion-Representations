@@ -1,2 +1,0 @@
-override_id,data_module,view,dataset,partition,name,overrides
-for_ts_ldm_autoencoder_train,ts_ldm,for_autoencoder,*,*,*,"seed=42 batch_size=64 drop_last=True"

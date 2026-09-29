@@ -20,7 +20,7 @@ echo ">> Pinning pandas==${PANDAS_VERSION} (overrides Minerva's dependency)..."
 python -m pip install --force-reinstall --no-deps "pandas==${PANDAS_VERSION}"
 
 echo ">> Verifying installation..."
-python -c "import minerva; print('minerva:', minerva.__version__)"
+# python -c "import minerva; print('minerva:', minerva.__version__)"
 python -c "import ray, pandasql, networkx; print('extras OK')"
 python -c "import pandas; print('pandas:', pandas.__version__)"
 

@@ -31,13 +31,12 @@ trainer:
           stop: 100000
         - start: 100000
           step: 100000
-          stop: 1000001
-        save_last: False
-    
+          stop: 1000001    
     - class_path: minerva.callback.synthetic_data_fid_callback.SyntheticDataFIDCallback
       init_args:
         sampling_method: sample
         sample_size_arg: batch_size
+        every_n_train_steps: 1000
         sample_kwargs:
           use_ema: true
           verbose: false

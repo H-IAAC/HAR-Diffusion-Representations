@@ -1,2 +1,0 @@
-override_id,data_module,view,dataset,partition,name,overrides
-for_latent_diffusion_pretrain,ts_ldm,for_pretrain,*,*,*,"seed=42 batch_size=64 drop_last=True"

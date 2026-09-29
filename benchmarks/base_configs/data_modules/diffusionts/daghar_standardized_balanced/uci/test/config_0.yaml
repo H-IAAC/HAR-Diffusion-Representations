@@ -1,12 +1,12 @@
 class_path: minerva.data.data_modules.har.MultiModalHARSeriesDataModule
 init_args:
-  data_path: "/workspaces/HIAAC-KR-Dev-Container/shared_data/daghar/standardized_view/UCI/"
+  data_path: "/home/cesar.vilca/projects/diffusion_paper_code/HAR-Diffusion-Representations/data/daghar/standardized_view/UCI/"
   feature_prefixes: ["accel-x", "accel-y", "accel-z", "gyro-x", "gyro-y", "gyro-z"]
   label: "standard activity code"
   features_as_channels: True
   cast_to: "float32"
   transforms:
-  - class_path: diffusion.utils.transpose_transform.TransposeTransform
+  - class_path: minerva.transforms.transpose_transform.TransposeTransform
     init_args:
       dim0: 0
       dim1: 1

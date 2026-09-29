@@ -1,0 +1,6 @@
+data/daghar
+benchmarks/**/**/logs
+benchmarks/**/**/configs/generated_executions.sqlite
+__pycache__/
+.vscode/
+.mypy_cache/

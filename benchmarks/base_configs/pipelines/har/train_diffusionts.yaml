@@ -30,28 +30,17 @@ trainer:
           step: 100000
           stop: 1000001
         step_var_name: step_counter
-        save_last: False
     - class_path: minerva.callback.synthetic_data_fid_callback.SyntheticDataFIDCallback
       init_args:
         sampling_method: generate_mts
         sample_size_arg: batch_size
+        every_n_train_steps: 1000
         sample_kwargs: {}
         transpose_real_data: false
         transpose_generated_data: false
         step_var_name: step_counter
         save_plot: true
-    # - class_path: lightning.pytorch.callbacks.ModelCheckpoint
-    #   init_args:
-    #     # monitor: step   # The metric to monitor.
-    #     # mode: max           # The direction to optimize the metric.
-    #     save_last: true     # Whether to save the last checkpoint.
-    #     # save_top_k: 1       # The number of best checkpoints to save.
-    #     filename: 'best'  # The filename to use for the checkpoint.
-    # - class_path: lightning.pytorch.callbacks.EarlyStopping
-    #   init_args:
-    #     monitor: val_loss   # The metric to monitor.
-    #     patience: 30        # The number of epochs with no improvement after which training will be stopped.
-    #     mode: min           # The direction to optimize the metric.
+
     deterministic: warn
 run:
   task: fit                 # The task to run.

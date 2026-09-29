@@ -30,11 +30,14 @@ Run the commands below from the repository root. The supplied execution script t
 
 ### 1. Set Up the Environment
 
+You can also run the project with Docker in Visual Studio Code: install the **Dev Containers** extension, open the repository, and select **Dev Containers: Reopen in Container** to use the included [.devcontainer](.devcontainer/) configuration.
+
 Create and activate the Conda environment using [environment.yaml](environment.yaml). Python dependencies are installed from [requirements.txt](requirements.txt).
 
 ```bash
 conda env create -f environment.yaml
 conda activate har_diff_env
+bash install.sh
 ```
 
 Keep this environment active for downloading, training, and summarizing. The download script also requires `wget` and `unzip`. Before training, verify that the installed PyTorch build can access the GPU:
@@ -42,6 +45,45 @@ Keep this environment active for downloading, training, and summarizing. The dow
 ```bash
 python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 ```
+
+#### Use the same data path in Conda and containers
+
+All base data-module configurations use the absolute path **`/workspaces/data/`**
+(with a leading slash). It points to this repository's `data/` directory and
+works independently of Python's current working directory or Conda environment.
+
+For local Linux/Conda execution, run once from the repository root:
+
+```bash
+bash data/setup_data_path.sh
+```
+
+The script creates a symbolic link; it may request `sudo` to create it under
+`/workspaces`. It accepts an existing matching link and refuses to overwrite
+another directory or link. Run it on each host where you execute Python. If you
+move the repository, inspect and update the link to its new location.
+
+The included Dev Container mounts `${localWorkspaceFolder}/data` at
+`/workspaces/data` automatically. Run **Dev Containers: Rebuild Container** after
+changing the container configuration. For a container started manually, add
+`--mount "type=bind,source=$(pwd)/data,target=/workspaces/data"` to `docker run`
+when running from the repository root.
+
+Verify from either environment:
+
+```python
+from pathlib import Path
+
+data = Path("/workspaces/data")
+assert data.is_dir(), f"Data path is missing: {data}"
+print(data.resolve())
+# After downloading:
+assert (data / "daghar/standardized_view/KuHar/train.csv").is_file()
+```
+
+This mapping is at the filesystem level, so it also works in notebooks and
+third-party Python code without special imports. `workspaces/data` without the
+leading slash is a relative path and does not provide this guarantee.
 
 ### 2. Download and Prepare the Datasets
 
@@ -77,11 +119,11 @@ To use a different storage location:
 bash data/download_data.sh /absolute/path/to/data
 ```
 
-Update the data-module paths accordingly. If the expected datasets are already present, the script skips downloading and rebuilds `All`.
+For local execution, pass the same existing directory to `bash data/setup_data_path.sh /absolute/path/to/data` before creating the link. For containers, change the data bind mount source to that directory. Alternatively, update the data-module paths directly. If the expected datasets are already present, the script skips downloading and rebuilds `All`.
 
 ### 3. Configure the Experiment
 
-[benchmarks/base_configs/](benchmarks/base_configs/) contains the reusable YAML configurations. Experiment-specific CSVs in [benchmarks/experiments/](benchmarks/experiments/) select these configurations and apply overrides.
+[benchmarks/base_configs/](benchmarks/base_configs/) contains the reusable YAML configurations. Experiment-specific CSVs in [benchmarks/experiments/](benchmarks/experiments/) select these configurations and apply overrides. The [best_models experiment](benchmarks/experiments/best_models/) runs the six selected model/dataset combinations using pretrained checkpoints; [full_benchmark/](benchmarks/experiments/full_benchmark/) contains the model-family and dataset experiments. See [the benchmark execution guide](benchmarks/README.md) to run either layout. The model-family examples below use `full_benchmark`.
 
 | Configuration | Purpose |
 | --- | --- |
@@ -91,21 +133,21 @@ Update the data-module paths accordingly. If the expected datasets are already p
 | [data_modules/](benchmarks/base_configs/data_modules/) | Dataset paths, sensor channels, labels, input layout, batch sizes, transforms, and data selection. Includes separate configurations for pretraining, downstream evaluation, and the VAE's `All` dataset. |
 | [pipelines/](benchmarks/base_configs/pipelines/) | Lightning trainer settings, GPU allocation, training duration, logging, checkpoint callbacks, and evaluation. The HAR pipelines are under `pipelines/har/`. |
 
-Before planning an experiment, set `init_args.data_path` in the relevant data modules to your downloaded dataset location. For example:
+The base data modules use the shared path configured above. For example:
 
 ```yaml
 init_args:
-  data_path: "/absolute/path/to/this/repository/data/daghar/standardized_view/KuHar/"
+  data_path: "/workspaces/data/daghar/standardized_view/KuHar/"
 ```
 
-Several configurations contain paths from the original execution environment. Review dataset paths and pretrained checkpoint paths in both the base YAML files and the experiment overrides. Also check training limits (`max_steps`, `max_epochs`), batch sizes, and GPU settings against the resources available on your machine. Keep seeds and data partitions fixed when comparing results.
+Pretrained checkpoint paths and experiment overrides may still refer to the original execution environment. Review them before running; the shared data path only covers dataset locations. Also check training limits (`max_steps`, `max_epochs`), batch sizes, and GPU settings against the resources available on your machine. Keep seeds and data partitions fixed when comparing results.
 
 #### Experiment Definitions and Overrides
 
 A dataset-specific experiment directory has the following structure:
 
 ```text
-benchmarks/experiments/<model-family>-representations-seed-<seed>/
+benchmarks/experiments/full_benchmark/<model-family>-representations-seed-<seed>/
 └── seed-<seed>-<dataset>-finetunings/
     └── configs/
         ├── experiments.csv
@@ -141,7 +183,11 @@ The downstream supervised pipeline, [train.yaml](benchmarks/base_configs/pipelin
 
 The VAE uses [train_ts_ldm_vae.yaml](benchmarks/base_configs/pipelines/har/train_ts_ldm_vae.yaml), which selects its best checkpoint by **validation reconstruction loss (`val_rec_loss`)**.
 
-Use [benchmarks/train_ts_ldm_vae.sh](benchmarks/train_ts_ldm_vae.sh) to generate and execute the dedicated autoencoder plan:
+Use [benchmarks/train_ts_ldm_vae.sh](benchmarks/train_ts_ldm_vae.sh) to generate and execute the dedicated autoencoder plan. Before running it, update its `BASE_DIR` to the current experiment location:
+
+```bash
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark/$BASE_EXP"
+```
 
 ```bash
 conda activate har_diff_env
@@ -151,17 +197,17 @@ bash benchmarks/train_ts_ldm_vae.sh
 The script uses seed `42`, the `ts_ldm-representations-seed-42/seed-42-autoencoder-train` experiment, and one Ray worker with a full GPU. Check the dataset path in [the All data module](benchmarks/base_configs/data_modules/ts_ldm/for_autoencoder/all/train/config_0.yaml) before running. The selected checkpoint is saved at:
 
 ```text
-benchmarks/experiments/ts_ldm-representations-seed-42/
+benchmarks/experiments/full_benchmark/ts_ldm-representations-seed-42/
 └── seed-42-autoencoder-train/logs/<execution-uid>/final/checkpoints/best.ckpt
 ```
 
-After training finishes, edit **`configs/overrides/models.csv` in each dataset-specific TS-LDM experiment**. For example, the KuHAR configuration is [seed-42-KH-finetunings/configs/overrides/models.csv](benchmarks/experiments/ts_ldm-representations-seed-42/seed-42-KH-finetunings/configs/overrides/models.csv).
+After training finishes, edit **`configs/overrides/models.csv` in each dataset-specific TS-LDM experiment**. For example, the KuHAR configuration is [seed-42-KH-finetunings/configs/overrides/models.csv](benchmarks/experiments/full_benchmark/ts_ldm-representations-seed-42/seed-42-KH-finetunings/configs/overrides/models.csv).
 
 Update the existing `ts_ldm,train,ts_ldm` row using this format, keeping the other override rows unchanged:
 
 ```csv
 override_id,config,name,overrides
-ts_ldm,train,ts_ldm,first_stage_model.ckpt_path='/absolute/path/to/repository/benchmarks/experiments/ts_ldm-representations-seed-42/seed-42-autoencoder-train/logs/<execution-uid>/final/checkpoints/best.ckpt'
+ts_ldm,train,ts_ldm,first_stage_model.ckpt_path='/absolute/path/to/repository/benchmarks/experiments/full_benchmark/ts_ldm-representations-seed-42/seed-42-autoencoder-train/logs/<execution-uid>/final/checkpoints/best.ckpt'
 ```
 
 Replace the example path and `<execution-uid>` with the actual checkpoint produced by your VAE run. **`first_stage_model.ckpt_path` receives the filesystem path to the autoencoder checkpoint that TS-LDM loads for latent diffusion training.** Use the same checkpoint path in the `models.csv` files for `KH`, `MS`, `RW-thigh`, `RW-waist`, `UCI`, and `WISDM`, and in any separate TS-LDM pretraining experiment you execute. The VAE training script does not update these files automatically.
@@ -175,7 +221,8 @@ Once these paths are configured, run the dataset-specific experiments with `exec
 ```bash
 SEED=42
 DATASET="KH"
-BASE_EXP="diffwave-base-representations-seed-${SEED}"
+BASE_EXP="diffusionts-representations-seed-${SEED}"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark/$BASE_EXP"
 ```
 
 | Variable | Meaning |
@@ -184,9 +231,9 @@ BASE_EXP="diffwave-base-representations-seed-${SEED}"
 | `DATASET` | Dataset to process: `KH`, `MS`, `RW-thigh`, `RW-waist`, `UCI`, or `WISDM`. |
 | `BASE_EXP` | Model-family directory for the selected seed. Prefixes are `biodiffusion`, `diffwave-base`, `diffusionts`, and `ts_ldm`, followed by `-representations-seed-${SEED}`. |
 | `SCRIPT_DIR` | Automatically resolved location of `benchmarks/`. |
-| `BASE_DIR` | Derived path to `benchmarks/experiments/${BASE_EXP}`. |
+| `BASE_DIR` | Path to `benchmarks/experiments/full_benchmark/${BASE_EXP}` for model-family experiments. |
 | `PATH_EXP` | Derived path to the selected `seed-${SEED}-${DATASET}-finetunings` directory. |
-| `NODE_IP`, `RAY_PORT` | Address of the local Ray head; the default port is `6379`. |
+| `NODE_IP`, `RAY_PORT` | Address of the local Ray head; the execution script currently uses port `6383`. |
 | `RAY_TMP` | Temporary Ray directory under `/tmp`, named using the Slurm job ID or shell process ID. |
 
 These are variables inside the script, not command-line arguments. Changing `SEED` requires a matching experiment directory and configuration files; the script does not create new experiment definitions.
@@ -207,7 +254,7 @@ The script performs the following sequence:
 For the default settings, the plan and run artifacts are stored under:
 
 ```text
-benchmarks/experiments/diffwave-base-representations-seed-42/
+benchmarks/experiments/full_benchmark/diffusionts-representations-seed-42/
 └── seed-42-KH-finetunings/
     ├── configs/generated_executions.csv
     └── logs/<execution-uid>/final/
@@ -222,7 +269,13 @@ Repeat the execution step for each dataset and seed you want to compare.
 
 ### 5. Summarize and Collect the Results
 
-After the dataset runs have finished, edit [benchmarks/summarize_experiments.sh](benchmarks/summarize_experiments.sh) so that `SEED` and `BASE_EXP` match the experiments you executed. Its default dataset list covers all six datasets for that model family and seed.
+After the dataset runs have finished, edit [benchmarks/summarize_experiments.sh](benchmarks/summarize_experiments.sh) so that `SEED`, `BASE_EXP`, and `BASE_DIR` match the experiments you executed. Its default dataset list covers all six datasets for that model family and seed. Update the old `BASE_DIR` in the script to include the experiment group, preserving the trailing slash:
+
+```bash
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark/${BASE_EXP}/"
+```
+
+For the single `best_models` experiment, use the summarizer command in [the benchmark execution guide](benchmarks/README.md).
 
 ```bash
 bash benchmarks/summarize_experiments.sh
@@ -230,10 +283,10 @@ bash benchmarks/summarize_experiments.sh
 
 The script first runs [summarizer.py](benchmarks/scripts/summarizer.py) on each dataset's `configs/generated_executions.csv`, reads the metric files from the run directories, and writes `configs/summary.csv`. It then calls [collect_results.py](benchmarks/scripts/collect_results.py) to consolidate those summaries into a single CSV.
 
-The default output directory is **`benchmarks/output/`**, created automatically. For DiffWave with seed 42, the result is:
+Results are saved in a timestamped subdirectory of **`benchmarks/output/`**, created automatically. For DiffWave with seed 42, the result is:
 
 ```text
-benchmarks/output/diffwave-base-representations-seed-42-results.csv
+benchmarks/output/<YYYY-MM-DD_HH-MM-SS>/diffwave-base-representations-seed-42-results.csv
 ```
 
 The collected table includes the model family, dataset, fine-tuning strategy, labeled-data setting, representation settings, and evaluation metric with its aggregated standard deviation. Each output file summarizes one model family and one seed across the six datasets. Run all six dataset plans before using this collection script.

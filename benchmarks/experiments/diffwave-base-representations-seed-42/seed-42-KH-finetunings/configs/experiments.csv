@@ -1,4 +1,0 @@
-execution/id,model/config,model/name,model/override_id,data/data_module,data/view,data/dataset,data/partition,data/name,data/override_id,pipeline/task,pipeline/name,pipeline/override_id,backbone/load_from_id,ckpt/resume
-pretrain_diffwave,train,diffwave_base,,diffwave,for_pretrain,kuhar,train,,for_diffwave_pretrain,har,train_diffwave,train_for_infinite_epochs,,
-finetune_diffwave,finetune,diffwave_base_encoder,,diffwave,daghar_standardized_balanced,kuhar,train,,,har,train,train_for_100_epochs,"other.""execution/id"" = ""pretrain_diffwave"" AND this.""data/dataset"" = other.""data/dataset""",
-evaluate_diffwave,finetune,diffwave_base_encoder,,diffwave,daghar_standardized_balanced,kuhar,test,,multimodal_perc_100,har,evaluate,train_for_100_epochs,"other.""execution/id"" = ""finetune_diffwave"" AND this.""data/dataset"" = other.""data/dataset""  AND this.""data/name"" = other.""data/name"" AND other.""model/override_id"" = this.""model/override_id""",true

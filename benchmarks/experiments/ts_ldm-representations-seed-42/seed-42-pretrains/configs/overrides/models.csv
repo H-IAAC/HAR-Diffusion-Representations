@@ -1,2 +1,0 @@
-override_id,config,name,overrides
-ts_ldm,train,ts_ldm,first_stage_model.ckpt_path='/mnt/beegfs/home/cesar.vilca/projects/minerva-abaporu/Minerva-Dev-Container/Minerva-Exps/benchmarks/experiments/ldm-representations-seed-42/seed-42-autoencoder-train/logs/id_642cf69bc718/final/checkpoints/best.ckpt'

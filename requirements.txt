@@ -1,5 +1,9 @@
-# Minerva (main ML framework)
-minerva==0.3.10b0
+# setuptools<70.0.0
+
+# # Minerva (main ML framework)
+# minerva==0.3.10b0
+
+
 
 # Model profiling
 ultralytics-thop==2.2.0
@@ -27,3 +31,4 @@ graphviz==0.21
 # Distributed execution (submit_it.py)
 ray[default]==2.55.1
 sqlitedict==2.1.0
+ts2vec==0.1
