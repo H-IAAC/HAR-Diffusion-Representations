@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Train the reusable TS-LDM VAE on the combined All dataset.
 # Run data/download_data.sh first and check the All data module's data_path.
-# Run: bash benchmarks/train_ts_ldm_vae.sh
+# Run: bash benchmarks/run_train_ts_ldm_vae.sh
 
 set -e
 
@@ -15,9 +15,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 SEED=42
 BASE_EXP="ts_ldm-representations-seed-${SEED}"
-BASE_DIR="$SCRIPT_DIR/experiments/$BASE_EXP"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark/$BASE_EXP"
 PATH_EXP="$BASE_DIR/seed-${SEED}-autoencoder-train"
-export PYTHONPATH="$SCRIPT_DIR/../diffusion:$SCRIPT_DIR/..${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$SCRIPT_DIR:$SCRIPT_DIR/..${PYTHONPATH:+:$PYTHONPATH}"
 
 # 1. Generate the VAE training plan using the All dataset configuration.
 echo "Generating VAE training experiments for ${BASE_EXP}."

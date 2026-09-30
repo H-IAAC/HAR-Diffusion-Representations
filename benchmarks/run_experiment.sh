@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generate and run experiments for one dataset.
-# Edit SEED and DATASET below, then run: bash benchmarks/execute_experiment.sh
+# Edit SEED and DATASET below, then run: bash benchmarks/run_experiment.sh
 
 set -e
 
@@ -16,9 +16,9 @@ SEED=42
 DATASET="KH"  # KH, MS, RW-thigh, RW-waist, UCI, or WISDM
 BASE_EXP="diffusionts-representations-seed-${SEED}"
 
-BASE_DIR="$SCRIPT_DIR/experiments/best_models/$BASE_EXP"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark/$BASE_EXP"
 PATH_EXP="$BASE_DIR/seed-${SEED}-${DATASET}-finetunings"
-export PYTHONPATH="$SCRIPT_DIR/../diffusion:$SCRIPT_DIR/..${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$SCRIPT_DIR:$SCRIPT_DIR/..${PYTHONPATH:+:$PYTHONPATH}"
 
 # 1. Generate the execution plan for the selected dataset.
 echo "Generating experiments for ${BASE_EXP} and dataset ${DATASET}."
@@ -55,7 +55,7 @@ ray start --head \
 trap 'ray stop --force; rm -rf "$RAY_TMP"' EXIT
 
 # 3. Execute the generated experiments with eight workers.
-CUDA_VISIBLE_DEVICES=1 python scripts/submit_it.py \
+python scripts/submit_it.py \
     "$PATH_EXP/configs/generated_executions.csv" \
     -w 8 \
     --use-ray \

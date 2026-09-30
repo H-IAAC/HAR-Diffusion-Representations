@@ -1,7 +1,7 @@
-# setuptools<70.0.0
+setuptools<70.0.0
 
 # # Minerva (main ML framework)
-# minerva==0.3.10b0
+minerva==0.3.10b0
 
 
 
