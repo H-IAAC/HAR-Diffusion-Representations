@@ -1,0 +1,273 @@
+# Pretrained checkpoint registry. URLs and SHA-256 hashes remain null until published.
+# The TS-LDM VAE is trained on All and shared across the six datasets.
+models:
+  diffwave:
+    type: diffusion
+    task: generative
+    checkpoints:
+      diffwave-base-kh-pretrained:
+        dataset: KH
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffwave_base.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffwave-base-ms-pretrained:
+        dataset: MS
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffwave_base.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffwave-base-rw-thigh-pretrained:
+        dataset: RW-Thigh
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffwave_base.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffwave-base-rw-waist-pretrained:
+        dataset: RW-Waist
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffwave_base.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffwave-base-uci-pretrained:
+        dataset: UCI
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffwave_base.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffwave-base-wisdm-pretrained:
+        dataset: WISDM
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffwave_base.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+  biodiffusion:
+    type: diffusion
+    task: generative
+    checkpoints:
+      biodiffusion-kh-pretrained:
+        dataset: KH
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/biodiffusion.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      biodiffusion-ms-pretrained:
+        dataset: MS
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/biodiffusion.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      biodiffusion-rw-thigh-pretrained:
+        dataset: RW-Thigh
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/biodiffusion.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      biodiffusion-rw-waist-pretrained:
+        dataset: RW-Waist
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/biodiffusion.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      biodiffusion-uci-pretrained:
+        dataset: UCI
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/biodiffusion.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      biodiffusion-wisdm-pretrained:
+        dataset: WISDM
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/biodiffusion.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+  diffusionts:
+    type: diffusion
+    task: generative
+    checkpoints:
+      diffusionts-kh-pretrained:
+        dataset: KH
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffusionts.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffusionts-ms-pretrained:
+        dataset: MS
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffusionts.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffusionts-rw-thigh-pretrained:
+        dataset: RW-Thigh
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffusionts.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffusionts-rw-waist-pretrained:
+        dataset: RW-Waist
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffusionts.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffusionts-uci-pretrained:
+        dataset: UCI
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffusionts.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      diffusionts-wisdm-pretrained:
+        dataset: WISDM
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/diffusionts.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+  ts_ldm:
+    type: diffusion
+    task: generative
+    checkpoints:
+      ts_ldm-kh-pretrained:
+        dataset: KH
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      ts_ldm-ms-pretrained:
+        dataset: MS
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      ts_ldm-rw-thigh-pretrained:
+        dataset: RW-Thigh
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      ts_ldm-rw-waist-pretrained:
+        dataset: RW-Waist
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      ts_ldm-uci-pretrained:
+        dataset: UCI
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+      ts_ldm-wisdm-pretrained:
+        dataset: WISDM
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
+  ts_ldm_vae:
+    type: autoencoder
+    task: reconstruction
+    checkpoints:
+      ts_ldm_vae-all-pretrained:
+        dataset: All
+        stage: pretrained
+        config_path: benchmarks/base_configs/models/train/ts_ldm_vae.yaml
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: null
+          - provider: huggingface
+            url: null
