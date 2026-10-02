@@ -1,4 +1,4 @@
-class_path: scripts.utils.DiffusionSupervisedModel
+class_path: scripts.utils.diffusion_supervised.DiffusionSupervisedModel
 init_args:
   diffusion_timestep: 0
   target_block: null

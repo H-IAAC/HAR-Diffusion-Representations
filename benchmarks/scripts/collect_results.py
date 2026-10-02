@@ -126,21 +126,6 @@ def extract_diff_encoder(df):
         else:
             return updated_dict[row["model/override_id"].strip().split("_")[3].upper()]
     return df.apply(extract_diff_by_name, axis=1)
-def extract_diff_skip(df):
-    def extract_diff_by_name(row):
-        if (len(row["model/override_id"].strip().split("_")) == 6):
-            return 'Yes'
-        else:
-            return 'No'
-    return df.apply(extract_diff_by_name, axis=1)
-
-def extract_diff_skip(df):
-    def extract_diff_by_name(row):
-        if (len(row["model/override_id"].strip().split("_")) == 6):
-            return 'Yes'
-        else:
-            return 'No'
-    return df.apply(extract_diff_by_name, axis=1)
 
 def aggregate_results(df: pd.DataFrame) -> pd.DataFrame:
     """Group the dataframe by all columns except the metric and aggregate the
@@ -218,7 +203,6 @@ def parse_dataframe(
         "diff_timestep": pd.Series(extract_timestep(df), dtype="object"),
         "diff_strategy": pd.Series(extract_diff_strategy(df), dtype="object"),
         "diff_encoder": pd.Series(extract_diff_encoder(df), dtype="object"),
-        "diff_skip": pd.Series(extract_diff_skip(df), dtype="object"),
     }
 
     df = pd.DataFrame(d)
