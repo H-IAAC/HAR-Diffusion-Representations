@@ -34,7 +34,7 @@ trainer:
       init_args:
         sampling_method: generate_mts
         sample_size_arg: batch_size
-        every_n_train_steps: 1000
+        every_n_train_steps: 100000
         sample_kwargs: {}
         transpose_real_data: false
         transpose_generated_data: false

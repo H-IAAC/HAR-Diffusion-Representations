@@ -35,7 +35,7 @@ trainer:
       init_args:
         sampling_method: sample
         sample_size_arg: batch_size
-        every_n_train_steps: 1000
+        every_n_train_steps: 100000
         sample_kwargs:
           segment_length: 60
           condition: null
