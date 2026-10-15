@@ -20,7 +20,6 @@ init_args:
           diffusion_timestep: null
           target_block: null
           pass_strategy: single
-          diffusion_use_t_and_s: null
       ckpt_path: null   # (???) It will be overwritten by execution dinamically
       filter_keys: ["^model"]
       keys_to_rename: {"model.": ""}

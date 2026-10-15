@@ -94,6 +94,10 @@ class DiffusionModelAdapter:
         manager = CheckpointManager(registry_path)
         model_entry = manager.models.get(model, {})
         self.model_type = model_entry.get("type")
+        checkpoint_entry = (
+            model_entry["checkpoints"][checkpoint_id]
+            if checkpoint_id is not None else {}
+        )
         if checkpoint_id is not None and pretrained:
             checkpoint_paths = manager.download(model, checkpoint_id, output_dir)
             config_path = checkpoint_paths.config_path
@@ -116,7 +120,21 @@ class DiffusionModelAdapter:
 
         # Full checkpoints include nested modules such as TS-LDM's VAE.
         # Build those modules without loading separate, possibly stale weights.
-        self._model = instantiate_cls(nn.Module, _architecture_config(self.config))
+        architecture = _architecture_config(self.config)
+        if checkpoint_entry.get("stage") == "finetuned":
+            args = architecture["init_args"]
+            args["freeze_backbone"] = checkpoint_entry["freeze_backbone"]
+            args["flatten"] = checkpoint_entry["flatten"]
+            args["fc"]["init_args"]["layer_sizes"][0] = checkpoint_entry["fc_input_dim"]
+            encoder_options = {
+                key: checkpoint_entry[key]
+                for key in ("diffusion_timestep", "target_block", "pass_strategy")
+            }
+            if model == "diffusionts":
+                args["backbone"]["init_args"].update(encoder_options)
+            else:
+                args.update(encoder_options, fc_input_dim=checkpoint_entry["fc_input_dim"])
+        self._model = instantiate_cls(nn.Module, architecture)
         if self.checkpoint_path is not None:
             try:
                 FromPretrained(

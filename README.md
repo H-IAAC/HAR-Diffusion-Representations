@@ -13,14 +13,25 @@ This repository investigates feature extraction from four diffusion architecture
 
 ## Summary of Peak Results
 
-| Dataset | Top Model | Adaptation Strategy | Depth | Best $t$ | Peak Accuracy |
+The six selected configurations below report **mean accuracy ± sample standard
+deviation across three seeds (42, 43, and 44)**. Accuracy and standard deviation
+are expressed in percent and percentage points, respectively, using the original
+[benchmark summary](benchmarks/output/tables/diffusion_performance_summary.csv).
+
+| Dataset | Top Model | Adaptation Strategy | Depth | Best $t$ | Accuracy (mean ± std) |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **KuHAR** | DiffWave | Freeze (Single Pass) | 75% | $t = 0$ | **$83.10\%$** |
-| **MotionSense** | BioDiffusion | Full FT (Double Pass) | 50% | $t = 0$ | **$96.40\%$** |
-| **RealWorld-Thigh** | BioDiffusion | Full FT (Single Pass) | 75% | $t = 0$ | **$83.20\%$** |
-| **RealWorld-Waist** | Latent Diffusion | Full FT (Double Pass) | 50% | $t = 999$ | **$82.80\%$** |
-| **UCI-HAR** | BioDiffusion | Full FT (Single Pass) | 25% | $t = 299$ | **$97.60\%$** |
-| **WISDM** | BioDiffusion | Full FT (Double Pass) | 100% | $t = 0$ | **$89.80\%$** |
+| **KuHAR** | DiffWave | Freeze (Single Pass) | 75% | $t = 0$ | **$83.10 \pm 0.40$** |
+| **MotionSense** | BioDiffusion | Full FT (Double Pass) | 50% | $t = 0$ | **$96.42 \pm 0.41$** |
+| **RealWorld-Thigh** | BioDiffusion | Full FT (Single Pass) | 75% | $t = 0$ | **$83.15 \pm 1.10$** |
+| **RealWorld-Waist** | Latent Diffusion | Full FT (Double Pass) | 50% | $t = 999$ | **$82.81 \pm 1.10$** |
+| **UCI-HAR** | BioDiffusion | Full FT (Single Pass) | 25% | $t = 299$ | **$97.58 \pm 0.08$** |
+| **WISDM** | BioDiffusion | Full FT (Double Pass) | 100% | $t = 0$ | **$89.77 \pm 1.02$** |
+
+The $t$ column preserves the experiment labels used in the summary. Some historical
+`t0` overrides use an effective timestep of `1`; checkpoint configuration metadata
+records the effective value. The [published checkpoints](benchmarks/scripts/README.md#published-checkpoint-selection)
+are selected by the best individual result for each technique and dataset across
+the three seeds, so their configurations can differ from these mean-based selections.
 
 ## Installation and datasets
 

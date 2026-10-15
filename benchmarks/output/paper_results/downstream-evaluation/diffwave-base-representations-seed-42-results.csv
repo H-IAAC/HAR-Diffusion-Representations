@@ -2903,7 +2903,7 @@ DiffWave,Full Finetune,RW-Thigh,200,accuracy,0.7001380324363708,999,SINGLE,100%,
 DiffWave,Full Finetune,RW-Thigh,200,accuracy,0.669427216053009,999,SINGLE,25%,No,0.0
 DiffWave,Full Finetune,RW-Thigh,200,accuracy,0.702208399772644,999,SINGLE,50%,No,0.0
 DiffWave,Full Finetune,RW-Thigh,200,accuracy,0.7229123711585999,999,SINGLE,75%,No,0.0
-DiffWave,Full Finetune,RW-Thigh,25,accuracy,0.8136646151542664,0,DOUBLE,100%,No,0.0
+DiffWave,Full Finetune,RW-Thigh,25,accuracy,0.6918564438819885,0,DOUBLE,100%,No,0.0
 DiffWave,Full Finetune,RW-Thigh,25,accuracy,0.7777777910232544,0,DOUBLE,25%,No,0.0
 DiffWave,Full Finetune,RW-Thigh,25,accuracy,0.718426525592804,0,DOUBLE,50%,No,0.0
 DiffWave,Full Finetune,RW-Thigh,25,accuracy,0.6759834289550781,0,DOUBLE,75%,No,0.0

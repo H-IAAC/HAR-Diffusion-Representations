@@ -4,3 +4,5 @@ benchmarks/**/**/configs/generated_executions.sqlite
 __pycache__/
 .vscode/
 .mypy_cache/
+benchmarks/checkpoints/
+benchmarks/best_checkpoints/

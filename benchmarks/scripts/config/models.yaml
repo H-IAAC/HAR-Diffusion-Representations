@@ -1,9 +1,7 @@
-# Pretrained checkpoint registry. URLs and SHA-256 hashes remain null until published.
-# The TS-LDM VAE is trained on All and shared across the six datasets.
+# Checkpoint registry for Zenodo record 23174382.
 models:
   diffwave:
     type: diffusion
-    task: generative
     checkpoints:
       diffwave-base-kh-pretrained:
         dataset: KH
@@ -12,9 +10,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffwave-kh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffwave-kh-pretrained.ckpt
       diffwave-base-ms-pretrained:
         dataset: MS
         stage: pretrained
@@ -22,9 +21,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffwave-ms-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffwave-ms-pretrained.ckpt
       diffwave-base-rw-thigh-pretrained:
         dataset: RW-Thigh
         stage: pretrained
@@ -32,9 +32,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffwave-rw-thigh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffwave-rw-thigh-pretrained.ckpt
       diffwave-base-rw-waist-pretrained:
         dataset: RW-Waist
         stage: pretrained
@@ -42,9 +43,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffwave-rw-waist-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffwave-rw-waist-pretrained.ckpt
       diffwave-base-uci-pretrained:
         dataset: UCI
         stage: pretrained
@@ -52,9 +54,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffwave-uci-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffwave-uci-pretrained.ckpt
       diffwave-base-wisdm-pretrained:
         dataset: WISDM
         stage: pretrained
@@ -62,12 +65,114 @@ models:
         sha256: null
         sources:
           - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-wisdm-pretrained.ckpt
+          - provider: huggingface
             url: null
+        filename: diffwave-wisdm-pretrained.ckpt
+      diffwave-kh-t299-enc75-double-freeze-finetuned:
+        dataset: KH
+        stage: finetuned
+        filename: diffwave-kh-t299-enc3-double-freeze-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffwave_base_encoder.yaml
+        freeze_backbone: true
+        diffusion_timestep: 299
+        target_block: 22
+        pass_strategy: double
+        fc_input_dim: 64
+        flatten: false
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-kh-t299-enc3-double-freeze-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffwave-ms-t0-enc100-double-full-finetuned:
+        dataset: MS
+        stage: finetuned
+        filename: diffwave-ms-t0-enc4-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffwave_base_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 0
+        target_block: 29
+        pass_strategy: double
+        fc_input_dim: 64
+        flatten: false
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-ms-t0-enc4-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffwave-rw-thigh-t0-enc50-single-freeze-finetuned:
+        dataset: RW-Thigh
+        stage: finetuned
+        filename: diffwave-rw-thigh-t0-enc50-single-freeze-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffwave_base_encoder.yaml
+        freeze_backbone: true
+        diffusion_timestep: 0
+        target_block: 14
+        pass_strategy: single
+        fc_input_dim: 64
+        flatten: false
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-rw-thigh-t0-enc50-single-freeze-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffwave-rw-waist-t99-enc50-single-full-finetuned:
+        dataset: RW-Waist
+        stage: finetuned
+        filename: diffwave-rw-waist-t99-enc2-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffwave_base_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 99
+        target_block: 14
+        pass_strategy: single
+        fc_input_dim: 64
+        flatten: false
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-rw-waist-t99-enc2-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffwave-uci-t299-enc75-single-full-finetuned:
+        dataset: UCI
+        stage: finetuned
+        filename: diffwave-uci-t299-enc3-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffwave_base_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 299
+        target_block: 22
+        pass_strategy: single
+        fc_input_dim: 64
+        flatten: false
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-uci-t299-enc3-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffwave-wisdm-t0-enc100-single-full-finetuned:
+        dataset: WISDM
+        stage: finetuned
+        filename: diffwave-wisdm-t0-enc4-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffwave_base_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 0
+        target_block: 29
+        pass_strategy: single
+        fc_input_dim: 64
+        flatten: false
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffwave-wisdm-t0-enc4-single-full-finetuned.ckpt
           - provider: huggingface
             url: null
   biodiffusion:
     type: diffusion
-    task: generative
     checkpoints:
       biodiffusion-kh-pretrained:
         dataset: KH
@@ -76,9 +181,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/biodiffusion-kh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: biodiffusion-kh-pretrained.ckpt
       biodiffusion-ms-pretrained:
         dataset: MS
         stage: pretrained
@@ -86,9 +192,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/biodiffusion-ms-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: biodiffusion-ms-pretrained.ckpt
       biodiffusion-rw-thigh-pretrained:
         dataset: RW-Thigh
         stage: pretrained
@@ -96,9 +203,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/biodiffusion-rw-thigh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: biodiffusion-rw-thigh-pretrained.ckpt
       biodiffusion-rw-waist-pretrained:
         dataset: RW-Waist
         stage: pretrained
@@ -106,9 +214,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/biodiffusion-rw-waist-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: biodiffusion-rw-waist-pretrained.ckpt
       biodiffusion-uci-pretrained:
         dataset: UCI
         stage: pretrained
@@ -116,9 +225,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/biodiffusion-uci-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: biodiffusion-uci-pretrained.ckpt
       biodiffusion-wisdm-pretrained:
         dataset: WISDM
         stage: pretrained
@@ -126,12 +236,116 @@ models:
         sha256: null
         sources:
           - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-wisdm-pretrained.ckpt
+          - provider: huggingface
             url: null
+        filename: biodiffusion-wisdm-pretrained.ckpt
+      biodiffusion-kh-t0-enc75-single-freeze-finetuned:
+        dataset: KH
+        stage: finetuned
+        filename: biodiffusion-kh-t0-enc3-single-freeze-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/biodiffusion_encoder.yaml
+        freeze_backbone: true
+        diffusion_timestep: 1
+        target_block: 3
+        pass_strategy: single
+        fc_input_dim: 896
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-kh-t0-enc3-single-freeze-finetuned.ckpt
+          - provider: huggingface
+            url: null
+        notes: The filename uses t0; the source experiment override configures diffusion_timestep=1.
+      biodiffusion-ms-t599-enc100-single-full-finetuned:
+        dataset: MS
+        stage: finetuned
+        filename: biodiffusion-ms-t599-enc4-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/biodiffusion_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 599
+        target_block: 4
+        pass_strategy: single
+        fc_input_dim: 1792
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-ms-t599-enc4-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      biodiffusion-rw-thigh-t0-enc100-double-full-finetuned:
+        dataset: RW-Thigh
+        stage: finetuned
+        filename: biodiffusion-rw-thigh-t0-enc4-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/biodiffusion_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 4
+        pass_strategy: double
+        fc_input_dim: 1792
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-rw-thigh-t0-enc4-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+        notes: The filename uses t0; the source experiment override configures diffusion_timestep=1.
+      biodiffusion-rw-waist-t99-enc75-single-full-finetuned:
+        dataset: RW-Waist
+        stage: finetuned
+        filename: biodiffusion-rw-waist-t99-enc3-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/biodiffusion_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 99
+        target_block: 3
+        pass_strategy: single
+        fc_input_dim: 896
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-rw-waist-t99-enc3-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      biodiffusion-uci-t899-enc50-single-full-finetuned:
+        dataset: UCI
+        stage: finetuned
+        filename: biodiffusion-uci-t899-enc2-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/biodiffusion_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 899
+        target_block: 2
+        pass_strategy: single
+        fc_input_dim: 960
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-uci-t899-enc2-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      biodiffusion-wisdm-t399-enc100-single-full-finetuned:
+        dataset: WISDM
+        stage: finetuned
+        filename: biodiffusion-wisdm-t399-enc4-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/biodiffusion_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 399
+        target_block: 4
+        pass_strategy: single
+        fc_input_dim: 1792
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/biodiffusion-wisdm-t399-enc4-single-full-finetuned.ckpt
           - provider: huggingface
             url: null
   diffusionts:
     type: diffusion
-    task: generative
     checkpoints:
       diffusionts-kh-pretrained:
         dataset: KH
@@ -140,9 +354,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffusionts-kh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffusionts-kh-pretrained.ckpt
       diffusionts-ms-pretrained:
         dataset: MS
         stage: pretrained
@@ -150,9 +365,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffusionts-ms-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffusionts-ms-pretrained.ckpt
       diffusionts-rw-thigh-pretrained:
         dataset: RW-Thigh
         stage: pretrained
@@ -160,9 +376,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffusionts-rw-thigh-pretrained.ckpt
       diffusionts-rw-waist-pretrained:
         dataset: RW-Waist
         stage: pretrained
@@ -170,9 +387,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffusionts-rw-waist-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffusionts-rw-waist-pretrained.ckpt
       diffusionts-uci-pretrained:
         dataset: UCI
         stage: pretrained
@@ -180,9 +398,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/diffusionts-uci-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: diffusionts-uci-pretrained.ckpt
       diffusionts-wisdm-pretrained:
         dataset: WISDM
         stage: pretrained
@@ -190,12 +409,114 @@ models:
         sha256: null
         sources:
           - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-wisdm-pretrained.ckpt
+          - provider: huggingface
             url: null
+        filename: diffusionts-wisdm-pretrained.ckpt
+      diffusionts-kh-t99-enc100-single-freeze-finetuned:
+        dataset: KH
+        stage: finetuned
+        filename: diffusionts-kh-t99-enc100-single-freeze-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffusionts_encoder.yaml
+        freeze_backbone: true
+        diffusion_timestep: 99
+        target_block: 4
+        pass_strategy: single
+        fc_input_dim: 5760
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-kh-t99-enc100-single-freeze-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffusionts-ms-t299-enc100-double-full-finetuned:
+        dataset: MS
+        stage: finetuned
+        filename: diffusionts-ms-t299-enc100-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffusionts_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 299
+        target_block: 4
+        pass_strategy: double
+        fc_input_dim: 5760
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-ms-t299-enc100-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffusionts-rw-thigh-t899-enc100-double-full-finetuned:
+        dataset: RW-Thigh
+        stage: finetuned
+        filename: diffusionts-rw-thigh-t899-enc100-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffusionts_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 899
+        target_block: 4
+        pass_strategy: double
+        fc_input_dim: 5760
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-t899-enc100-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffusionts-rw-waist-t0-enc100-double-full-finetuned:
+        dataset: RW-Waist
+        stage: finetuned
+        filename: diffusionts-rw-waist-t0-enc100-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffusionts_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 4
+        pass_strategy: double
+        fc_input_dim: 5760
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-rw-waist-t0-enc100-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffusionts-uci-t0-enc100-double-full-finetuned:
+        dataset: UCI
+        stage: finetuned
+        filename: diffusionts-uci-t0-enc100-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffusionts_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 4
+        pass_strategy: double
+        fc_input_dim: 5760
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-uci-t0-enc100-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      diffusionts-wisdm-t0-enc100-double-full-finetuned:
+        dataset: WISDM
+        stage: finetuned
+        filename: diffusionts-wisdm-t0-enc100-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/diffusionts_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 4
+        pass_strategy: double
+        fc_input_dim: 5760
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/diffusionts-wisdm-t0-enc100-double-full-finetuned.ckpt
           - provider: huggingface
             url: null
   ts_ldm:
     type: diffusion
-    task: generative
     checkpoints:
       ts_ldm-kh-pretrained:
         dataset: KH
@@ -204,9 +525,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/ts_ldm-kh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: ts_ldm-kh-pretrained.ckpt
       ts_ldm-ms-pretrained:
         dataset: MS
         stage: pretrained
@@ -214,9 +536,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/ts_ldm-ms-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: ts_ldm-ms-pretrained.ckpt
       ts_ldm-rw-thigh-pretrained:
         dataset: RW-Thigh
         stage: pretrained
@@ -224,9 +547,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/ts_ldm-rw-thigh-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: ts_ldm-rw-thigh-pretrained.ckpt
       ts_ldm-rw-waist-pretrained:
         dataset: RW-Waist
         stage: pretrained
@@ -234,9 +558,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/ts_ldm-rw-waist-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: ts_ldm-rw-waist-pretrained.ckpt
       ts_ldm-uci-pretrained:
         dataset: UCI
         stage: pretrained
@@ -244,9 +569,10 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/ts_ldm-uci-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: ts_ldm-uci-pretrained.ckpt
       ts_ldm-wisdm-pretrained:
         dataset: WISDM
         stage: pretrained
@@ -254,7 +580,113 @@ models:
         sha256: null
         sources:
           - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-wisdm-pretrained.ckpt
+          - provider: huggingface
             url: null
+        filename: ts_ldm-wisdm-pretrained.ckpt
+      ts_ldm-kh-t0-enc75-single-freeze-finetuned:
+        dataset: KH
+        stage: finetuned
+        filename: ts_ldm-kh-t0-enc3-single-freeze-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/ts_ldm_encoder.yaml
+        freeze_backbone: true
+        diffusion_timestep: 0
+        target_block: 9
+        pass_strategy: single
+        fc_input_dim: 384
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-kh-t0-enc3-single-freeze-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      ts_ldm-ms-t0-enc75-double-full-finetuned:
+        dataset: MS
+        stage: finetuned
+        filename: ts_ldm-ms-t0-enc3-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/ts_ldm_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 9
+        pass_strategy: double
+        fc_input_dim: 384
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-ms-t0-enc3-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+        notes: The filename uses t0; the source experiment override configures diffusion_timestep=1.
+      ts_ldm-rw-thigh-t0-enc50-single-full-finetuned:
+        dataset: RW-Thigh
+        stage: finetuned
+        filename: ts_ldm-rw-thigh-t0-enc2-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/ts_ldm_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 6
+        pass_strategy: single
+        fc_input_dim: 512
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-rw-thigh-t0-enc2-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+        notes: The filename uses t0; the source experiment override configures diffusion_timestep=1.
+      ts_ldm-rw-waist-t0-enc50-single-full-finetuned:
+        dataset: RW-Waist
+        stage: finetuned
+        filename: ts_ldm-rw-waist-t0-enc2-single-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/ts_ldm_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 1
+        target_block: 6
+        pass_strategy: single
+        fc_input_dim: 512
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-rw-waist-t0-enc2-single-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+        notes: The filename uses t0; the source experiment override configures diffusion_timestep=1.
+      ts_ldm-uci-t899-enc50-double-full-finetuned:
+        dataset: UCI
+        stage: finetuned
+        filename: ts_ldm-uci-t899-enc2-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/ts_ldm_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 899
+        target_block: 6
+        pass_strategy: double
+        fc_input_dim: 512
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-uci-t899-enc2-double-full-finetuned.ckpt
+          - provider: huggingface
+            url: null
+      ts_ldm-wisdm-t699-enc100-double-full-finetuned:
+        dataset: WISDM
+        stage: finetuned
+        filename: ts_ldm-wisdm-t699-enc4-double-full-finetuned.ckpt
+        config_path: benchmarks/base_configs/models/finetune/ts_ldm_encoder.yaml
+        freeze_backbone: false
+        diffusion_timestep: 699
+        target_block: 11
+        pass_strategy: double
+        fc_input_dim: 512
+        flatten: true
+        sha256: null
+        sources:
+          - provider: zenodo
+            url: https://zenodo.org/records/23174382/files/ts_ldm-wisdm-t699-enc4-double-full-finetuned.ckpt
           - provider: huggingface
             url: null
   ts_ldm_vae:
@@ -268,6 +700,7 @@ models:
         sha256: null
         sources:
           - provider: zenodo
-            url: null
+            url: https://zenodo.org/records/23174382/files/ts_ldm_vae-all-pretrained.ckpt
           - provider: huggingface
             url: null
+        filename: ts_ldm_vae-all-pretrained.ckpt
