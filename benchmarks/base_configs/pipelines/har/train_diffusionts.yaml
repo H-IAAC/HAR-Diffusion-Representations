@@ -5,6 +5,7 @@ trainer:
     accelerator: gpu        # The accelerator to use.
     devices: 1              # Number of GPUs to use (when using GPU).
     strategy: auto          # Strategy to use for distributed training.
+    max_steps: 1000001
     max_epochs: -1          # Number of epochs to train.
     benchmark: True        # If true enables cudnn.benchmark.
     logger:

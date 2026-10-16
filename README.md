@@ -48,11 +48,13 @@ bash install.sh
 
 [install.sh](install.sh) removes `har_diff_env` if present, creates it again with
 Python 3.11 and pip, and activates it before installing packages. **Each default
-run replaces the existing environment and its installed packages.** All application
-dependencies, including Minerva, are listed in [requirements.txt](requirements.txt).
+run replaces the existing environment and its installed packages.** Additional
+dependencies are listed in [requirements.txt](requirements.txt).
 
-The script preserves the installation sequence: upgrade pip, install the
-requirements, reapply the benchmark's pandas pin, and verify the imports.
+The script always clones Minerva from `feature/add-diffusion-models` and installs
+it with `python -m pip install .` before upgrading pip, installing the project
+requirements, reapplying the benchmark's pandas pin, and verifying the imports.
+The temporary Minerva checkout is removed when the script exits.
 
 After installation, activate the environment in your terminal for subsequent
 commands:

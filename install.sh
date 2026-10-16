@@ -28,6 +28,13 @@ if [[ "${1:-}" != "--current-env" ]]; then
     conda activate "$ENV_NAME"
 fi
 
+echo ">> Cloning and installing Minerva..."
+MINERVA_TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$MINERVA_TMP_DIR"' EXIT
+git clone --branch feature/add-diffusion-models --single-branch \
+    https://github.com/cesarav95/Minerva.git "$MINERVA_TMP_DIR/Minerva"
+(cd "$MINERVA_TMP_DIR/Minerva" && python -m pip install .)
+
 echo ">> Installing requirements..."
 python -m pip install --upgrade pip
 python -m pip install -r "${SCRIPT_DIR}/requirements.txt"
