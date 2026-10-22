@@ -13,10 +13,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Set experiment parameters.
 cd "$SCRIPT_DIR"
 SEED=42
-DATASET="KH"  # KH, MS, RW-thigh, RW-waist, UCI, or WISDM
-BASE_EXP="diffusionts-representations-seed-${SEED}"
+DATASET="WISDM"  # KH, MS, RW-thigh, RW-waist, UCI, or WISDM
+BASE_EXP="diffwave-base-representations-seed-${SEED}"
 
-BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark/$BASE_EXP"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark_test/$BASE_EXP"
 PATH_EXP="$BASE_DIR/seed-${SEED}-${DATASET}-finetunings"
 export PYTHONPATH="$SCRIPT_DIR:$SCRIPT_DIR/..${PYTHONPATH:+:$PYTHONPATH}"
 

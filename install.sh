@@ -24,23 +24,13 @@ if [[ "${1:-}" != "--current-env" ]]; then
 
     echo ">> Recreating Conda environment '${ENV_NAME}'..."
     conda env remove --name "$ENV_NAME" --yes 2>/dev/null || true
-    conda create --name "$ENV_NAME" --channel conda-forge python=3.11 pip --yes
+    conda create --name "$ENV_NAME" --channel conda-forge python=3.10 pip --yes
     conda activate "$ENV_NAME"
 fi
-
-echo ">> Cloning and installing Minerva..."
-MINERVA_TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$MINERVA_TMP_DIR"' EXIT
-git clone --branch feature/add-diffusion-models --single-branch \
-    https://github.com/cesarav95/Minerva.git "$MINERVA_TMP_DIR/Minerva"
-(cd "$MINERVA_TMP_DIR/Minerva" && python -m pip install .)
 
 echo ">> Installing requirements..."
 python -m pip install --upgrade pip
 python -m pip install -r "${SCRIPT_DIR}/requirements.txt"
-
-echo ">> Pinning pandas==${PANDAS_VERSION} (overrides Minerva's dependency)..."
-python -m pip install --force-reinstall --no-deps "pandas==${PANDAS_VERSION}"
 
 echo ">> Verifying installation..."
 python -c "import minerva; print('minerva:', minerva.__version__)"

@@ -66,11 +66,11 @@ RUN python -m pip install --upgrade pip setuptools pytest && \
         plotly>=5.18 \
         seaborn>=0.11 \
         scipy>=1.10 \
-        torchmetrics>=1.3.0 \
-        torchvision>=0.15
+        torchmetrics>=1.3.0
 
 
 # Change shell for user b
 RUN chsh --shell /bin/bash $USERNAME
+ENV PATH="/home/vscode/.local/bin:${PATH}"
 #  Set the default user
 USER $USERNAME

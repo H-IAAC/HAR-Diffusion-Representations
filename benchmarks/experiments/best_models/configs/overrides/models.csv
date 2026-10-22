@@ -1,7 +1,0 @@
-override_id,config,name,overrides
-diffwave_freeze_t0_enc3_single,finetune,diffwave_base_encoder,freeze_backbone=True learning_rate=0.0001 diffusion_timestep=0 pass_strategy='single' target_block=22 backbone.ckpt_path=checkpoints/diffwave-kh-pretrained.ckpt
-biodiffusion_fullfinetune_t0_enc2_double,finetune,biodiffusion_encoder,freeze_backbone=False learning_rate=0.0001 diffusion_timestep=1 pass_strategy='double' target_block=2 fc_input_dim=960 backbone.ckpt_path=checkpoints/biodiffusion-ms-pretrained.ckpt
-biodiffusion_fullfinetune_t0_enc3_single,finetune,biodiffusion_encoder,freeze_backbone=False learning_rate=0.0001 diffusion_timestep=1 pass_strategy='single' target_block=3 fc_input_dim=896 backbone.ckpt_path=checkpoints/biodiffusion-rw-thigh-pretrained.ckpt
-ldm_fullfinetune_t999_enc2_double,finetune,ts_ldm_encoder,freeze_backbone=False learning_rate=0.0001 diffusion_timestep=999 pass_strategy='double' target_block=6 fc_input_dim=512 backbone.ckpt_path=checkpoints/ts_ldm-rw-waist-pretrained.ckpt
-biodiffusion_fullfinetune_t299_enc1_single,finetune,biodiffusion_encoder,freeze_backbone=False learning_rate=0.0001 diffusion_timestep=299 pass_strategy='single' target_block=1 fc_input_dim=960 backbone.ckpt_path=checkpoints/biodiffusion-uci-pretrained.ckpt
-biodiffusion_fullfinetune_t0_enc4_double,finetune,biodiffusion_encoder,freeze_backbone=False learning_rate=0.0001 diffusion_timestep=1 pass_strategy='double' target_block=4 fc_input_dim=1792 backbone.ckpt_path=checkpoints/biodiffusion-wisdm-pretrained.ckpt

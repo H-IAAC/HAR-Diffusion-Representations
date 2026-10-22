@@ -47,7 +47,7 @@ bash install.sh
 ```
 
 [install.sh](install.sh) removes `har_diff_env` if present, creates it again with
-Python 3.11 and pip, and activates it before installing packages. **Each default
+Python 3.10 and pip, and activates it before installing packages. **Each default
 run replaces the existing environment and its installed packages.** Additional
 dependencies are listed in [requirements.txt](requirements.txt).
 

@@ -1,7 +1,0 @@
-override_id,data_module,view,dataset,partition,name,overrides
-multimodal_perc_100,diffwave,daghar_standardized_balanced,kuhar,*,*,seed=42 data_percentage=1.0 batch_size=64 drop_last=False
-multimodal_perc_100,biodiffusion,daghar_standardized_balanced,motionsense,*,*,seed=42 data_percentage=1.0 batch_size=64 drop_last=False num_workers=1
-multimodal_perc_100,biodiffusion,daghar_standardized_balanced,rw_thigh,*,*,seed=42 data_percentage=1.0 batch_size=64 drop_last=False num_workers=1
-multimodal_perc_100,ts_ldm,daghar_standardized_balanced,rw_waist,*,*,seed=42 data_percentage=1.0 batch_size=64 drop_last=False num_workers=1
-multimodal_perc_100,biodiffusion,daghar_standardized_balanced,uci,*,*,seed=42 data_percentage=1.0 batch_size=64 drop_last=False num_workers=1
-multimodal_perc_100,biodiffusion,daghar_standardized_balanced,wisdm,*,*,seed=42 data_percentage=1.0 batch_size=64 drop_last=False num_workers=1

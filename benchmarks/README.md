@@ -5,7 +5,22 @@ first. This guide covers training, fine-tuning, evaluation and result collection
 For checkpoint downloads or Python model/encoder access, use the
 [checkpoint and model utilities guide](scripts/README.md).
 
+The experiments are provided as two **seed-42 base configurations**:
+
+| Experiment | Purpose |
+| --- | --- |
+| [full_benchmark-seed-42/](experiments/full_benchmark-seed-42/) | Run the complete benchmark: diffusion pretraining, representation extraction configurations, downstream fine-tuning and evaluation across the four models and six datasets. Includes the shared TS-LDM VAE experiment. |
+| [best-models-seed-42/](experiments/best-models-seed-42/) | Run only the selected configurations found during the benchmark, using existing pretrained checkpoints. Includes one fine-tuning and evaluation pair for each model/dataset combination. |
+
+The experiments reported in the paper were repeated with **three different
+seeds: 42, 43 and 44**, as described in the
+[main README](../README.md#summary-of-peak-results). The selected configurations
+were identified from those experiments. These folders provide the configuration
+base for one seed; reproducing the three-seed results requires separate runs for
+all three seeds, following the steps below.
+
 - [Before running](#before-running)
+- [Reproduce the three seeds](#reproduce-the-three-seeds)
 - [Run the Bash scripts](#run-the-bash-scripts)
 - [Train TS-LDM's shared VAE](#train-ts-ldms-shared-vae)
 - [Fine-tune downloaded checkpoints](#fine-tune-downloaded-checkpoints)
@@ -14,20 +29,14 @@ For checkpoint downloads or Python model/encoder access, use the
 
 ## Before running
 
-The experiment CSV selects the workflow:
-
-| Experiment | Workflow |
-| --- | --- |
-| [full_benchmark/](experiments/full_benchmark/) dataset experiments | Diffusion pretraining from scratch, downstream fine-tuning and evaluation. |
-| [TS-LDM autoencoder experiment](experiments/full_benchmark/ts_ldm-representations-seed-42/seed-42-autoencoder-train/) | Train one VAE on the combined `All` dataset. |
-| [best_models/](experiments/best_models/) | Six selected model/dataset fine-tunings and six evaluations from existing pretrained checkpoints. |
-
-Each experiment has a `configs/experiments.csv` and `configs/overrides/`:
+Each dataset experiment under `full_benchmark-seed-42/`, and the combined
+`best-models-seed-42/` experiment, has a `configs/experiments.csv` and
+`configs/overrides/`:
 
 | Configuration | Purpose |
 | --- | --- |
 | `experiments.csv` | Stages, model/data/pipeline selectors and checkpoint dependencies. |
-| `overrides/models.csv` | Encoder settings, frozen versus full fine-tuning, classifier sizes and fixed checkpoint paths. |
+| `overrides/models.csv` | Encoder settings, frozen versus full fine-tuning, classifier sizes and checkpoint paths. |
 | `overrides/data_modules.csv` | Batch sizes, sample selection, data seeds and workers. |
 | `overrides/pipelines.csv` | Training limits and other pipeline overrides. |
 | [base_configs/models/train/](base_configs/models/train/) | Generative architectures and the TS-LDM VAE. |
@@ -38,24 +47,55 @@ Each experiment has a `configs/experiments.csv` and `configs/overrides/`:
 Selectors such as `model/name` and `pipeline/name` match YAML filenames without
 their extensions. The planner expands matching override rows into runs.
 
-**Set the data paths before execution.** Current data-module YAMLs contain
-absolute paths from the original workstation. Update `init_args.data_path` in
-the configurations used by your experiment, for example:
+**Set the data paths before execution.** Update `init_args.data_path` in the
+base data-module YAMLs used by your experiment, for example:
 
 ```yaml
 init_args:
   data_path: "/absolute/path/to/data/daghar/standardized_view/KuHar/"
 ```
 
-For the included Dev Container, use `/workspaces/data/daghar/standardized_view/`
+For the included Dev Container, use `/workspaces/Har-Diffusion-Representations/data/daghar/standardized_view/`
 as the dataset root. Data download does not update these configurations.
 The VAE data module must point to `All/`.
 
 Review checkpoint paths, epochs/steps, batch sizes and GPU memory requirements.
-The supplied pipelines request a GPU. Keep data partitions and seeds fixed;
-the planner's `--seed` does not replace explicit seeds in the data override CSVs.
-The supplied experiment directories use seed `42`; other seeds require matching
-experiment definitions.
+The supplied pipelines request a GPU. The selected model overrides contain
+absolute checkpoint paths from the original environment; replace them with the
+corresponding files in your environment before generating the execution plan.
+A seed-42 configuration can reference a pretrained checkpoint selected from
+another seed. Review the checkpoint metadata rather than assuming its training
+seed from the experiment folder name.
+
+## Reproduce the three seeds
+
+Use the supplied folders for seed **42**. For seeds **43** and **44**, prepare a
+separate copy of the chosen base configuration so each run retains its own
+configuration, execution plan and results.
+
+For each seed:
+
+1. Set the intended seed in **all applicable
+   `configs/overrides/data_modules.csv` rows**. For example, replace `seed=42`
+   with `seed=43`, preserving the other overrides. In the full benchmark,
+   update each selected dataset experiment, including its pretraining rows
+   and the VAE data overrides when training the VAE.
+2. Set `SEED` to the same value in the runner, or pass that value to the
+   execution planner through `--seed`. **The planner's `--seed` does not
+   replace explicit data-module seeds in the CSV files.**
+3. Point the runner to that seed's configuration copy. The Bash examples below
+   construct directory names from `SEED`; when using them for 43 or 44, rename
+   the copied experiment, model-family and dataset directories accordingly.
+4. **Regenerate `configs/generated_executions.csv` with the matching `--seed`
+   before execution.** Inspect its commands to confirm both the execution seed
+   and the data-module seed. Submit this newly generated plan, then summarize
+   its results separately from the other seeds.
+
+Changing only the folder name, only `SEED`, or only `data_modules.csv` is not
+sufficient. Keep the three seeds' plans and logs separate; generating a new plan
+in an existing location can overwrite its recorded execution statuses. Combine
+the three runs when reporting mean and sample standard deviation, as in the
+main README.
 
 ## Run the Bash scripts
 
@@ -65,27 +105,28 @@ Run these commands from the repository root with the environment active:
 conda activate har_diff_env
 ```
 
-The Bash scripts change into `benchmarks/` themselves. Their experiment settings
-are editable variables inside each script, not command-line arguments.
+The Bash scripts change into `benchmarks/` themselves. Their settings are
+editable variables inside each script, not command-line arguments. Review and
+set the variables below before running; existing script defaults may point to
+other local paths or seeds.
 
-### Train and evaluate one model and dataset
+### Run the full benchmark
 
-Edit [run_experiment.sh](run_experiment.sh) to select a model family and dataset:
+In [run_experiment.sh](run_experiment.sh), select a model family, dataset and
+seed, and set the base path to the corresponding full-benchmark configuration:
 
 ```bash
 SEED=42
 DATASET="KH"
 BASE_EXP="diffwave-base-representations-seed-${SEED}"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark-seed-${SEED}/$BASE_EXP"
+PATH_EXP="$BASE_DIR/seed-${SEED}-${DATASET}-finetunings"
 ```
 
 | Setting | Choices |
 | --- | --- |
 | Model-family prefix | `diffwave-base`, `biodiffusion`, `diffusionts`, `ts_ldm` |
 | Dataset directory code | `KH`, `MS`, `RW-thigh`, `RW-waist`, `UCI`, `WISDM` |
-
-The default script selects DiffusionTS/KH/42. Its `BASE_DIR` points to
-`experiments/full_benchmark/$BASE_EXP`, and `PATH_EXP` selects
-`seed-${SEED}-${DATASET}-finetunings`.
 
 ```bash
 bash benchmarks/run_experiment.sh
@@ -94,140 +135,114 @@ bash benchmarks/run_experiment.sh
 The script generates `configs/generated_executions.csv`, starts a local Ray head
 on port `6383` with one GPU and `${SLURM_CPUS_PER_TASK:-32}` CPUs, then submits
 the plan with `-w 8`. Each task requests one eighth of a GPU. Adjust the worker
-count for available memory. Set `CUDA_VISIBLE_DEVICES` before launching the
-script if you need to select a particular GPU; keep an existing Slurm allocation's
-device selection when applicable.
+count for available memory. It stops Ray and removes its temporary Ray directory
+on exit; use the manual commands below to connect to an existing cluster.
 
-It stops Ray and removes its temporary Ray directory on exit. The script manages
-a local Ray session; use the manual commands to connect to an existing cluster.
+Run the VAE prerequisite below before TS-LDM pretraining. Repeat for the selected
+model families, datasets and all three seeds to reproduce the complete benchmark.
 
-Run the VAE prerequisite below before TS-LDM pretraining. Repeat the dataset
-script for every dataset/model family you want to reproduce.
+### Run only the selected configurations
 
-For the single `best_models` experiment, first configure the
-[downloaded checkpoint paths](#fine-tune-downloaded-checkpoints), then change
-these two lines in `run_experiment.sh`:
+In [run_best_finetune_experiment.sh](run_best_finetune_experiment.sh), set:
 
 ```bash
-BASE_DIR="$SCRIPT_DIR/experiments/best_models"
-PATH_EXP="$BASE_DIR"
+SEED=42
+BASE_DIR="$SCRIPT_DIR/experiments"
+PATH_EXP="$BASE_DIR/best-models-seed-${SEED}"
 ```
 
-Run the same Bash command. This selects the combined experiment instead of a
-dataset subdirectory; `DATASET` and `BASE_EXP` no longer select its contents.
-The manual workflow below also supports this experiment without editing a runner.
+Update the selected checkpoint paths first, then run:
 
-### Collect the full benchmark results
+```bash
+bash benchmarks/run_best_finetune_experiment.sh
+```
 
-After all six dataset runs for a model family finish, edit
-[run_summarize_experiments.sh](run_summarize_experiments.sh) to match their
-`SEED` and `BASE_EXP`, then run:
+This uses the combined experiment for all four models and six datasets: 24
+fine-tuning configurations and their 24 evaluations. It skips diffusion
+pretraining and uses the settings in `configs/overrides/models.csv`.
+
+### Collect results
+
+For the full benchmark, set these variables in
+[run_summarize_experiments.sh](run_summarize_experiments.sh) to match the runs:
+
+```bash
+SEED=42
+BASE_EXP="diffwave-base-representations-seed-${SEED}"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark-seed-${SEED}/${BASE_EXP}/"
+```
+
+After all six datasets finish, run:
 
 ```bash
 bash benchmarks/run_summarize_experiments.sh
 ```
 
-This script writes each dataset's `configs/summary.csv` and combines all six
-summaries into:
+For the selected configurations, set the same `SEED` in
+[run_summarize_best_finetune_exp.sh](run_summarize_best_finetune_exp.sh) and run:
 
-```text
-benchmarks/output/<YYYY-MM-DD_HH-MM-SS>.<random-suffix>/<BASE_EXP>-results.csv
+```bash
+bash benchmarks/run_summarize_best_finetune_exp.sh
 ```
 
-It defaults to the DiffWave family and seed 42, so align it with the training
-script if you ran another model. It expects the six dataset directories in
-`full_benchmark`; summarize `best_models` with the manual summarizer command.
+Both workflows produce per-experiment `configs/summary.csv` files and collected
+results under `benchmarks/output/`. Summarize each seed's own execution plan.
 
 ## Train TS-LDM's shared VAE
 
-Before training TS-LDM from scratch, train the VAE once on `All`:
+Before training TS-LDM from scratch, train the VAE on the combined `All` dataset.
+In [run_train_ts_ldm_vae.sh](run_train_ts_ldm_vae.sh), set the corresponding paths:
+
+```bash
+SEED=42
+BASE_EXP="ts_ldm-representations-seed-${SEED}"
+BASE_DIR="$SCRIPT_DIR/experiments/full_benchmark-seed-${SEED}/$BASE_EXP"
+PATH_EXP="$BASE_DIR/seed-${SEED}-autoencoder-train"
+```
+
+Review its data-module seed and the
+[All data module](base_configs/data_modules/ts_ldm/for_autoencoder/all/train/config_0.yaml),
+then run:
 
 ```bash
 bash benchmarks/run_train_ts_ldm_vae.sh
 ```
 
-[run_train_ts_ldm_vae.sh](run_train_ts_ldm_vae.sh) uses the dedicated
-`ts_ldm-representations-seed-42/seed-42-autoencoder-train` experiment under
-`full_benchmark`. It starts a local Ray head on port `6379` and trains with
-one worker requesting the full GPU. Review the
-[All data module](base_configs/data_modules/ts_ldm/for_autoencoder/all/train/config_0.yaml)
-first.
+The script generates the VAE execution plan and starts a local Ray head on port
+`6379`, using one worker requesting the full GPU. The
+[VAE pipeline](base_configs/pipelines/har/train_ts_ldm_vae.yaml) selects its best
+checkpoint by validation reconstruction loss, `val_rec_loss`.
 
-The [VAE pipeline](base_configs/pipelines/har/train_ts_ldm_vae.yaml) selects its
-best checkpoint by validation reconstruction loss, `val_rec_loss`:
-
-```text
-benchmarks/experiments/full_benchmark/ts_ldm-representations-seed-42/
-└── seed-42-autoencoder-train/logs/<execution-uid>/final/checkpoints/best.ckpt
-```
-
-Set this checkpoint in every dataset-specific TS-LDM
-`configs/overrides/models.csv`, updating the existing `ts_ldm,train,ts_ldm` row:
+Set that checkpoint in the `ts_ldm,train,ts_ldm` row of every dataset-specific
+TS-LDM `configs/overrides/models.csv`:
 
 ```csv
 override_id,config,name,overrides
 ts_ldm,train,ts_ldm,first_stage_model.ckpt_path='/absolute/path/to/vae/best.ckpt'
 ```
 
-See the [KH overrides](experiments/full_benchmark/ts_ldm-representations-seed-42/seed-42-KH-finetunings/configs/overrides/models.csv)
-for the current row. Reuse the same VAE for KH, MS, RW-thigh, RW-waist, UCI and
-WISDM. The script does not update those CSVs automatically. A downloaded VAE can
-also supply this path.
+Reuse the VAE across the six datasets for the corresponding run. The script does
+not update those CSVs automatically. Fine-tuning an existing TS-LDM checkpoint
+that already includes the VAE weights does not require training another VAE.
 
-This prerequisite applies to latent diffusion pretraining. Fine-tuning an
-already trained TS-LDM checkpoint that includes the VAE weights does not require
-training another autoencoder.
-
-## Use downloaded checkpoints
+## Fine-tune downloaded checkpoints
 
 Use the [checkpoint download command](scripts/README.md#download-all-checkpoints-from-the-command-line)
-or the `CheckpointManager` API documented there. The command saves weights in
-`benchmarks/checkpoints/<model>/<checkpoint_id>.ckpt`.
-URLs in the default registry are currently `null`; populate them or provide
-existing local weights before running pretrained experiments.
-
-[best_models/configs/overrides/models.csv](experiments/best_models/configs/overrides/models.csv)
-currently uses flat checkpoint paths. **Update its six `backbone.ckpt_path`
-values to the actual files.** For the downloader's default layout, use the
-following paths relative to `benchmarks/`:
-
-| Dataset | Model | `backbone.ckpt_path` |
-| --- | --- | --- |
-| KuHAR | DiffWave | `checkpoints/diffwave/diffwave-base-kh-pretrained.ckpt` |
-| MotionSense | BioDiffusion | `checkpoints/biodiffusion/biodiffusion-ms-pretrained.ckpt` |
-| RealWorld-Thigh | BioDiffusion | `checkpoints/biodiffusion/biodiffusion-rw-thigh-pretrained.ckpt` |
-| RealWorld-Waist | TS-LDM | `checkpoints/ts_ldm/ts_ldm-rw-waist-pretrained.ckpt` |
-| UCI-HAR | BioDiffusion | `checkpoints/biodiffusion/biodiffusion-uci-pretrained.ckpt` |
-| WISDM | BioDiffusion | `checkpoints/biodiffusion/biodiffusion-wisdm-pretrained.ckpt` |
-
-For example, preserve the other overrides in the MotionSense row and replace
-its path with:
-
-```text
-backbone.ckpt_path=checkpoints/biodiffusion/biodiffusion-ms-pretrained.ckpt
-```
-
-Absolute checkpoint paths also work. The override parser requires paths without
-spaces or `=` characters. Keep input checkpoints outside run log directories,
-because the submitter manages their output checkpoint directories.
+or the `CheckpointManager` API documented there. In
+[the selected model overrides](experiments/best-models-seed-42/configs/overrides/models.csv),
+replace each `backbone.ckpt_path` with the corresponding local pretrained file,
+while preserving the selected encoder, adaptation and classifier settings.
 
 For fixed pretrained inputs, the fine-tuning row has empty
 `backbone/load_from_id` and `ckpt/resume=false`. Evaluation rows reference the
-matching fine-tuning execution with `ckpt/resume=true`; keep the original
+matching fine-tuning execution with `ckpt/resume=true`. Keep the original
 pretrained files available because model initialization happens before restoring
-the evaluation checkpoint.
+the evaluation checkpoint. The override parser requires paths without spaces
+or `=` characters.
 
-To adapt a `full_benchmark` experiment to existing weights, remove its pretraining
-row, clear the fine-tuning row's `backbone/load_from_id`, set
-`ckpt/resume=false`, and supply `backbone.ckpt_path` in each applicable model
-override. Preserve the evaluation dependencies and regenerate the execution plan.
-Merely setting a fixed path while retaining a pretraining dependency does not
-skip pretraining.
-
-The supplied BioDiffusion double-pass configurations require a working native
-encoder in Minerva. The tested installation has a `get_init_config()` issue;
-see [encoder limitations](scripts/README.md#models-and-encoders). Use a Minerva
-version with that issue resolved to reproduce those configurations.
+The selected configurations use existing pretrained checkpoints. To repeat
+pretraining as well, use `full_benchmark-seed-42/` as the base instead. Keep each
+seed's pretrained and fine-tuned outputs identifiable when comparing runs.
 
 ## Run each stage manually
 
@@ -239,23 +254,24 @@ cd benchmarks
 export PYTHONPATH="$PWD:$PWD/..${PYTHONPATH:+:$PYTHONPATH}"
 SEED=42
 
-# Existing pretrained weights: six fine-tunings and six evaluations.
-EXPERIMENT_DIR="experiments/best_models"
+# Selected configurations with existing pretrained checkpoints.
+EXPERIMENT_DIR="experiments/best-models-seed-42"
 ```
 
-For pretraining from scratch, choose a dataset experiment instead:
+For the full benchmark, choose a model/dataset experiment instead:
 
 ```bash
-EXPERIMENT_DIR="experiments/full_benchmark/diffwave-base-representations-seed-42/seed-42-KH-finetunings"
+EXPERIMENT_DIR="experiments/full_benchmark-seed-42/diffwave-base-representations-seed-42/seed-42-KH-finetunings"
 ```
 
-For the shared TS-LDM VAE alone, choose:
+For the shared TS-LDM VAE alone:
 
 ```bash
-EXPERIMENT_DIR="experiments/full_benchmark/ts_ldm-representations-seed-42/seed-42-autoencoder-train"
+EXPERIMENT_DIR="experiments/full_benchmark-seed-42/ts_ldm-representations-seed-42/seed-42-autoencoder-train"
 ```
 
-Choose one `EXPERIMENT_DIR` and use it throughout the steps below.
+For seeds 43 or 44, select the prepared configuration copy and set `SEED` to the
+matching value. Confirm its `data_modules.csv` seeds before planning.
 
 ### Generate the execution plan
 
@@ -270,11 +286,10 @@ python scripts/execution_planner.py \
     --version_name final
 ```
 
-Planning expands the CSVs and dependencies without starting training. Inspect
-the generated commands and run count. The planner does not verify that fixed
-checkpoint files exist or match the architecture. Regenerate after configuration
-changes; preserve previous plans and results first because generation resets
-recorded execution statuses.
+Planning expands configurations and dependencies without starting training.
+Inspect the generated commands and run count. Regenerate the plan after changing
+seeds, overrides or paths. The planner does not verify that fixed checkpoint
+files exist or match the architecture.
 
 ### Execute the plan
 
@@ -291,32 +306,33 @@ Executions run by dependency depth; completed executions are skipped unless
 
 ### Summarize and collect
 
-Summarize the selected plan after its evaluations finish:
+After evaluations finish:
 
 ```bash
 python scripts/summarizer.py "$EXPERIMENT_DIR/configs/generated_executions.csv" \
     --output_csv "$EXPERIMENT_DIR/configs/summary.csv"
+
+mkdir -p output/results
+python scripts/collect_results.py \
+    --exp_path "$EXPERIMENT_DIR" \
+    --output_path "output/results/selected-experiment-seed-${SEED}.csv"
 ```
 
-For `best_models`, this is the summary for all six model/dataset selections.
-For a full model family, first produce a summary for each of its six datasets,
-then collect them (keep the trailing slash in `BASE_DIR`):
+This collects one experiment's summary. For a complete model family, first
+summarize each of its six datasets, then collect them with:
 
 ```bash
 BASE_EXP="diffwave-base-representations-seed-${SEED}"
-BASE_DIR="experiments/full_benchmark/${BASE_EXP}/"
-mkdir -p output
-OUTPUT_DIR=$(mktemp -d "output/$(date +%Y-%m-%d_%H-%M-%S).XXXXXX")
+BASE_DIR="experiments/full_benchmark-seed-${SEED}/${BASE_EXP}/"
 
 python scripts/collect_results.py \
     --base_dir "$BASE_DIR" \
-    --output_path "$OUTPUT_DIR/${BASE_EXP}-results.csv" \
+    --output_path "output/results/${BASE_EXP}-results.csv" \
     --seed "$SEED"
 ```
 
-The collector expects six dataset subdirectories and is not the collector for
-the single `best_models` layout. Its output includes model, dataset, adaptation
-settings and aggregated metrics.
+Keep the trailing slash in `BASE_DIR`. Here the collector's `--seed` selects
+dataset directory names; it does not change the seed of recorded executions.
 
 ## Checkpoint selection and outputs
 
@@ -342,5 +358,5 @@ and align their step schedules. DiffusionTS uses `step_var_name: step_counter`.
 Training-only FID requires `use_val_with_train=False`.
 
 The supervised [training pipeline](base_configs/pipelines/har/train.yaml)
-selects by `val_loss`; the VAE selects by `val_rec_loss`. Checkpoint files are
-outputs of the selected stages, not part of dataset preparation.
+selects by `val_loss`; the VAE selects by `val_rec_loss`. Keep each seed's
+configurations, generated plan, summaries and checkpoints with its results.

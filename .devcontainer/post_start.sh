@@ -5,27 +5,43 @@
 
 set -e
 
-pip install --upgrade pip setuptools
-
-# -----------------------------------------------------------------------------
-# Minerva (from PyPI)
-# -----------------------------------------------------------------------------
-echo "🎈 Installing Minerva"
-pip install minerva==0.3.10b0
-
 # -----------------------------------------------------------------------------
 # Extra dependencies for the orchestration scripts in benchmarks/scripts
 # -----------------------------------------------------------------------------
 echo "🎈 Installing extra benchmark dependencies"
-pip install -r /workspaces/har-diffusion-representations/requirements.txt
-sudo pip install ray[default]==2.46.0
-pip install git+https://github.com/KaiyangZhou/Dassl.pytorch
-pip3 install opencv-python-headless
-pip install --upgrade numba
-pip uninstall numpy -y
-pip install numpy==1.26.4
-pip uninstall kaleido -y
-pip install kaleido==0.2.1
+
+# pip install -r /workspaces/Har-Diffusion-Representations/requirements.txt
+
+# pip3 install opencv-python-headless
+
+# # Fix Numba compatibility with NumPy and llvmlite
+# python -m pip install --user --no-cache-dir \
+#     "numba==0.61.2" \
+#     "llvmlite==0.44.0"
+
+# pip install git+https://github.com/KaiyangZhou/Dassl.pytorch
+
+
+# 1. Install NumPy first (needed to build Dassl)
+python -m pip install --user "numpy==1.26.4"
+
+# 2. Install Dassl using the current environment
+python -m pip install --no-build-isolation \
+    git+https://github.com/KaiyangZhou/Dassl.pytorch
+
+# 3. Install OpenCV with a compatible version
+python -m pip install --user \
+    "opencv-python-headless==4.8.1.78"
+
+# 4. Install project dependencies
+python -m pip install \
+    -r /workspaces/Har-Diffusion-Representations/requirements.txt
+
+# 5. Install compatible Numba and llvmlite
+python -m pip install --user \
+    "numba==0.61.2" \
+    "llvmlite==0.44.0"
+
 
 echo "🎈 Everything installed"
 
@@ -43,7 +59,7 @@ sed -i '/^\s*PS1.*\\w/s/\\w/\\W/g' ~/.bashrc
 # data/ is mounted at /workspaces/data by devcontainer.json.
 # Convenience symlink for shared runs (if mounted)
 if [ -d "/workspaces/shared/runs" ]; then
-    ln -sf "/workspaces/shared/runs" /workspaces/har-diffusion-representations/shared_runs
+    ln -sf "/workspaces/shared/runs" /workspaces/Har-Diffusion-Representations/shared_runs
 fi
 
 echo "Done 🎉 🎈"
