@@ -2,7 +2,7 @@
 
 from pathlib import Path as _Path
 
-dependencies = ["torch", "minerva", "yaml"]
+dependencies = ["torch", "yaml", "minerva>=0.3.11b0"]
 
 _REGISTRY_PATH = _Path(__file__).parent / "benchmarks/scripts/config/models.yaml"
 
@@ -26,6 +26,20 @@ def list_models(registry_path=_REGISTRY_PATH):
 def get_model(checkpoint_id: str, **kwargs):
     """Return an adapter; kwargs are passed to DiffusionModelAdapter."""
     import sys
+    from importlib.metadata import PackageNotFoundError, version
+
+    from packaging.version import Version
+
+    try:
+        minerva_version = version("minerva")
+    except PackageNotFoundError:
+        minerva_version = "0"
+
+    if Version(minerva_version) < Version("0.3.11b0"):
+        raise ImportError(
+            "Minerva 0.3.11b0 or later is required. "
+            "Install with: pip install 'minerva>=0.3.11b0'"
+        )
 
     from benchmarks.scripts.diffusion_model_adapter import DiffusionModelAdapter
 

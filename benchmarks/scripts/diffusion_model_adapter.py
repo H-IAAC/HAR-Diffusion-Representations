@@ -135,6 +135,8 @@ class DiffusionModelAdapter:
             else:
                 args.update(encoder_options, fc_input_dim=checkpoint_entry["fc_input_dim"])
         self._model = instantiate_cls(nn.Module, architecture)
+        if model == "diffusionts":
+            self._model.configure_model()
         if self.checkpoint_path is not None:
             try:
                 FromPretrained(
@@ -203,25 +205,6 @@ class DiffusionModelAdapter:
 
     def _diffusionts_encoder(self, encoder_class, options: dict) -> nn.Module:
         transformer_config = self.config["init_args"]["model"]["init_args"]
-        # transformer_class = _import_class(
-        #     "minerva.models.nets.time_series.diffusionts.Transformer"
-        # )
-        # if type(self._model.model) is not transformer_class:
-        #     raise NotImplementedError("DiffusionTS encoder requires the standard Transformer.")
-
-        # # Load the single-pass architecture first so strict loading remains valid.
-        # encoder = encoder_class(
-        #     **transformer_config["init_args"],
-        #     **{**options, "pass_strategy": "single"},
-        # )
-        # encoder.load_state_dict(self._model.model.state_dict(), strict=True)
-        # if options["pass_strategy"] == "double":
-        #     encoder.additional_emb = deepcopy(encoder.emb)
-        #     encoder.additional_pos_enc = deepcopy(encoder.pos_enc)
-        #     encoder.additional_encoder_blocks = deepcopy(encoder.encoder.blocks)
-        # encoder.pass_strategy = options["pass_strategy"]
-        # print("DIFFUSIONTS encoder created with the following options:", transformer_config, options)
-        
         encoder = encoder_class(**transformer_config, **options)
         return encoder
 
