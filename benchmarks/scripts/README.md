@@ -1,7 +1,10 @@
 # Checkpoint and model utilities
 
-Use [CheckpointManager](checkpoint_manager.py) to download checkpoint files and
-[DiffusionModelAdapter](diffusion_model_adapter.py) to create models and encoders.
+**Torch Hub is the recommended interface for published model loading.**
+Start with [test_hubconf.ipynb](../../test_hubconf.ipynb), the main runnable examples.
+Use [CheckpointManager](checkpoint_manager.py) to download files and
+[DiffusionModelAdapter](diffusion_model_adapter.py) for advanced loading with
+[local checkpoints or custom YAMLs](../notebooks/diffusion-model-adapter-examples.ipynb).
 
 - [Published checkpoint selection](#published-checkpoint-selection)
 - [Checkpoint catalog by model and stage](CHECKPOINTS.md)
@@ -18,7 +21,7 @@ and jsonargparse dependencies. For notebooks, see the
 [import setup](config/README.md#imports-from-notebooks).
 
 Use model and checkpoint IDs exactly as written in the registry, such as
-`diffwave` and `diffwave-base-kh-pretrained`. Registered downloads need populated
+`diffwave` and `diffwave-kh-generator`. Registered downloads need populated
 URLs; local checkpoints and `pretrained=False` can be used without downloading.
 
 ## Published checkpoint selection
@@ -31,23 +34,21 @@ Checkpoints are published in [Zenodo record 23174382](https://zenodo.org/records
   best individual downstream accuracy across all evaluated configurations and
   the three seeds **42, 43, and 44**. The selected seed can differ for each pair.
 
-Finetuned checkpoint IDs encode encoder depth as a percentage, for example
-`diffwave-rw-waist-t99-enc50-single-full-finetuned`. The `filename` field records
-the remote filename, which may differ from the ID. Existing pretrained IDs are
-preserved, such as `diffwave-base-kh-pretrained`.
+Checkpoint IDs use `<model>-<dataset>-generator` or
+`<model>-<dataset>-classifier`. Torch Hub takes the shorter model/dataset ID and
+a separate `stage` argument. `CheckpointManager` and `DiffusionModelAdapter`
+accept the full checkpoint ID. The `filename` and URL fields retain the published
+Zenodo filenames.
 
-See the [checkpoint catalog](CHECKPOINTS.md) for all currently registered IDs,
-grouped by model and training stage, with their configuration and download links.
+See the [checkpoint catalog](CHECKPOINTS.md) for the registered IDs and settings.
 
 ### Finetuning configuration fields
 
 | Field | Meaning |
 | --- | --- |
-| `stage` | `pretrained` or `finetuned`; both frozen-encoder and full-finetuning checkpoints use `finetuned`. |
+| `stage` | `generator` or `classifier`; both frozen-encoder and full-finetuning checkpoints use `classifier`. |
 | `freeze_backbone` | `true` means the encoder parameters were frozen while training the classifier; `false` means full finetuning. |
-| `timestep_label` | The timestep encoded in the filename, such as `99` in `t99`. |
 | `diffusion_timestep` | Effective integer timestep from the source experiment override. |
-| `encoder_depth_percent` | Relative encoder depth: 25, 50, 75, or 100. |
 | `target_block` | Actual block index for the model, using the mapping below. |
 | `pass_strategy` | `single` or `double`. |
 | `fc_input_dim` | Classifier input width; the provided checkpoints use an MLP with dimensions `[fc_input_dim, 128, 6]`. |
@@ -63,20 +64,14 @@ Mappings come from [constants.py](config/constants.py):
 | DiffusionTS | 1 | 2 | 3 | 4 |
 | TS-LDM | 3 | 6 | 9 | 11 |
 
-For example, `diffwave-rw-waist-t99-enc50-single-full-finetuned` specifies
-`diffusion_timestep: 99`, `target_block: 14`, `pass_strategy: single`, and
-`freeze_backbone: false`.
+For example, `diffwave-rw-waist-classifier` registers timestep 99, block 14,
+single pass and full finetuning. These settings are metadata, not inferred from the ID.
+Some historical `t0` filenames have an effective timestep of 1; the registry stores
+the effective runtime value.
 
-Some historical `t0` filenames represent an effective timestep of `1` in their
-source overrides. The registry preserves both `timestep_label: 0` and
-`diffusion_timestep: 1` for those entries instead of inferring the runtime value
-solely from the name. Checkpoint state dictionaries do not store these settings.
-
-`config_path` points to a **base YAML template**. `CheckpointManager` downloads
-files and returns that path. `DiffusionModelAdapter` applies the registered
-finetuning settings, builds the supervised model, and restores the full checkpoint
-strictly. `get_encoder()` returns its backbone, preserving both trained passes
-when `pass_strategy` is `double`, without returning the classifier.
+`config_path` points to a base YAML. The adapter applies classifier metadata before
+strict loading. For classifier features, Torch Hub returns the saved backbone with
+`head=False`; direct adapter users can access `adapter.get_model().backbone`.
 
 ## Download all checkpoints from the command line
 
@@ -94,13 +89,13 @@ independently of the working directory:
 ```text
 benchmarks/checkpoints/
 ├── diffwave/
-│   ├── diffwave-base-kh-pretrained.ckpt
+│   ├── diffwave-kh-generator.ckpt
 │   └── ...
 ├── biodiffusion/
 ├── diffusionts/
 ├── ts_ldm/
 └── ts_ldm_vae/
-    └── ts_ldm_vae-all-pretrained.ckpt
+    └── ts_ldm_vae-all-generator.ckpt
 ```
 
 Use a different output root or registry:
@@ -149,17 +144,17 @@ manager = CheckpointManager()  # Defaults to config/models.yaml.
 # manager = CheckpointManager(registry_path="my_models.yaml", progress=False)
 
 config_path, checkpoint_path = manager.download(
-    "diffwave", "diffwave-base-kh-pretrained"
+    "diffwave", "diffwave-kh-generator"
 )
 selected = manager.download_many(
     "diffwave",
-    ["diffwave-base-kh-pretrained", "diffwave-base-ms-pretrained"],
+    ["diffwave-kh-generator", "diffwave-ms-generator"],
 )
 all_paths = manager.download_all("diffwave", output_dir="checkpoints/diffwave")
 
 # Finetuned checkpoint: downloads the weights and returns its base YAML path.
 finetuned_paths = manager.download(
-    "diffwave", "diffwave-rw-waist-t99-enc50-single-full-finetuned"
+    "diffwave", "diffwave-rw-waist-classifier"
 )
 ```
 
@@ -182,125 +177,77 @@ The manager only downloads files; it does not load weights or instantiate models
 
 ## Models and encoders
 
-`DiffusionModelAdapter` builds the model class declared in a YAML configuration.
-It uses Minerva's `instantiate_cls` for nested configurations and
-`FromPretrained` for strict checkpoint loading. No Trainer is created.
-Pretrained checkpoints build a generative model; finetuned checkpoints build the
-supervised model and its head before the restored encoder can be extracted.
+**Use Torch Hub for registered generators, encoders and classifiers.**
+The main [test_hubconf.ipynb](../../test_hubconf.ipynb) covers the three loading
+cases. The [extended guide](../notebooks/diffusion-model-loading-examples.ipynb)
+also covers input layouts and the shared VAE. Returns are native modules.
 
-The following examples use pretrained generative checkpoints.
+```python
+import torch
+
+model_ids = torch.hub.load(".", "list_models", source="local")
+generator = torch.hub.load(".", "biodiffusion-ms", source="local", stage="generator")
+encoder = torch.hub.load(
+    ".", "biodiffusion-ms", source="local", stage="generator",
+    custom_encoder={"diffusion_timestep": 0, "encoder_depth": "50%", "pass_strategy": "single"},
+)
+classifier = torch.hub.load(".", "diffusionts-kh", source="local", stage="classifier", head=True)
+backbone = torch.hub.load(".", "diffusionts-kh", source="local", stage="classifier", head=False)
+```
+
+Run local examples from the repository root. For loading from GitHub, use
+`"H-IAAC/HAR-Diffusion-Representations"` instead of `"."`, set `source="github"`
+and pass `trust_repo=True`. Private repositories can be cloned with your GitHub
+access and loaded locally.
+
+`encoder_depth` accepts integer block indices, numeric strings, or exactly
+`"25%"`, `"50%"`, `"75%"`, `"100%"` through the mappings above.
+`diffusion_timestep` accepts integers 0–999; `pass_strategy` is `"single"` or `"double"`.
+`custom_encoder=None` returns the generator. Classifiers use their registered
+extraction settings: `head=True` includes the head; `head=False` returns the backbone.
+The VAE uses `encode()` and does not support `custom_encoder`.
+
+### Advanced adapter loading
+
+Use [DiffusionModelAdapter](diffusion_model_adapter.py) when working with local
+weights, custom YAMLs or the separate model and encoder instances. It is also the
+loading implementation used internally by Torch Hub; it remains supported.
+See the [advanced notebook](../notebooks/diffusion-model-adapter-examples.ipynb).
 
 ```python
 from benchmarks.scripts.diffusion_model_adapter import DiffusionModelAdapter
 
-# Registered checkpoint; requires a published URL in models.yaml.
-adapter = DiffusionModelAdapter(
-    "diffwave",
-    checkpoint_id="diffwave-base-kh-pretrained",
-    device="auto",
-)
-model = adapter.get_model()
-encoder = adapter.get_encoder(
-    diffusion_timestep=10, target_block=14, pass_strategy="single",
-)
-
-# Local configuration and weights.
+# Local paths: replace the checkpoint path with your own compatible weights.
 adapter = DiffusionModelAdapter(
     "diffwave",
     config_path="benchmarks/base_configs/models/train/diffwave_base.yaml",
     checkpoint_path="/path/to/model.ckpt",
     device="cpu",
 )
-
-# Architecture only: no download or checkpoint loading.
-adapter = DiffusionModelAdapter("diffusionts", pretrained=False)
 model = adapter.get_model()
-```
+encoder = adapter.get_encoder(diffusion_timestep=0, target_block=14, pass_strategy="single")
 
-### Load an encoder by checkpoint ID
-
-Provide the model name once and the checkpoint ID to `get_encoder()`:
-
-```python
-adapter = DiffusionModelAdapter("diffwave", device="auto")
-encoder = adapter.get_encoder(
-    checkpoint_id="diffwave-rw-waist-t99-enc50-single-full-finetuned"
-)
-# Uses registry settings: timestep=99, target_block=14, single pass.
-```
-
-With no constructor paths or ID and `pretrained=True`, model construction and
-downloads are deferred until this call. An explicit `get_encoder(checkpoint_id=...)`
-loads that checkpoint's weights, even if the adapter was initially constructed
-with `pretrained=False`. It uses the adapter's registry, cache directory, device,
-`eval_mode`, and `weights_only` settings. Selecting another ID does not replace
-the adapter's original model; a deferred adapter has no `get_model()` result.
-
-For a finetuned ID, omit timestep, block, and pass strategy to use the registered
-values. You may explicitly supply matching values; a conflict raises `ValueError`
-**before any download**. `None` means unspecified. For example:
-
-```python
-encoder = adapter.get_encoder(
-    checkpoint_id="diffwave-rw-waist-t99-enc50-single-full-finetuned",
-    diffusion_timestep=99,
-    target_block=14,
-    pass_strategy="single",
-)
-# target_block=2 or pass_strategy="double" would raise ValueError.
-```
-
-The ID must belong to the selected model. A historical filename containing `t0`
-may register `diffusion_timestep: 1`; the effective registered value is authoritative.
-Pretrained IDs generally have no fixed extraction settings, so custom values are
-allowed; unspecified values retain defaults `0`, `None`, and `single`.
-
-To retain both the complete supervised classifier and its encoder, pass the
-finetuned ID to the constructor instead:
-
-```python
-adapter = DiffusionModelAdapter(
-    "diffwave", checkpoint_id="diffwave-rw-waist-t99-enc50-single-full-finetuned"
-)
+# For registered checkpoints, supply the full ID to the constructor.
+adapter = DiffusionModelAdapter("diffwave", checkpoint_id="diffwave-kh-classifier")
 classifier = adapter.get_model()
+backbone = classifier.backbone
 ```
 
-The constructor accepts these optional controls:
+`get_encoder()` creates encoders from generative models and takes native block
+indices through `target_block`. Percentages are a Torch Hub convenience.
+Pass the checkpoint ID to the constructor, not to `get_encoder()`.
+For a classifier, retrieve its existing backbone rather than creating another encoder.
 
 | Parameter | Behavior |
 | --- | --- |
-| `pretrained=True` | Loads constructor-specified weights strictly, or defers loading when no paths/ID are supplied. `False` builds the architecture without weights; an explicit later `get_encoder(checkpoint_id=...)` loads the requested weights. |
-| `device="cpu"` | Any PyTorch device such as `"cuda:0"`; `"auto"` selects CUDA when available, otherwise CPU. Inputs must be on the same device. |
-| `eval_mode=True` | Calls `eval()` for inference. Set to `False` to retain constructor training modes. Gradients are not disabled or frozen. |
-| `registry_path` | Defaults to `config/models.yaml`. Also supplies model type metadata for encoder eligibility. |
-| `output_dir=None` | Passed to `CheckpointManager` for registered downloads. |
-| `weights_only=True` | Passed to Minerva's loader. Set to `False` only for trusted legacy checkpoints that require non-weight pickle objects. |
+| `pretrained=True` | Load specified weights strictly. Supply an ID or local checkpoint. `False` instantiates without loading weights. |
+| `device="cpu"` | PyTorch device; `"auto"` selects CUDA when available, otherwise CPU. |
+| `eval_mode=True` | Prepare for inference using `eval()`; gradients are still available. |
+| `registry_path` | Select another checkpoint registry. |
+| `output_dir=None` | Use the Torch Hub cache; an explicit path selects the checkpoint folder. |
+| `weights_only=True` | Forwarded to the checkpoint loader. |
 
-Use either `checkpoint_id` or local paths. With `pretrained=False`, an ID only
-selects its YAML; supplied checkpoint paths are ignored. With `pretrained=False` and neither a YAML nor an
-ID, the first checkpoint entry supplies the model's fixed configuration.
-Local relative paths resolve from the working directory; registry configuration
-paths resolve from the project root.
-
-`get_model()` returns the same YAML-defined PyTorch/Lightning instance on every
-call, and raises `ValueError` if construction was deferred. A complete checkpoint must match that architecture, including nested
-modules such as TS-LDM's VAE. Nested `FromPretrained` wrappers are unwrapped during
-construction so an unrelated VAE path cannot override or block loading the
-selected full checkpoint. Both Lightning `state_dict` checkpoints and raw state
-dictionaries are accepted by Minerva. Missing or incompatible weights raise
-`ValueError` with the original loading details.
-
-`get_encoder()` supports registered models of type `diffusion` with known
-DiffWave, BioDiffusion, DiffusionTS or TS-LDM architectures. Unsupported types
-(including `ts_ldm_vae`) and incompatible architectures raise
-`NotImplementedError`. The returned object is the native Minerva encoder,
-with no classifier and no extra flattening. `target_block` uses native indexing;
-`pass_strategy` accepts `"single"` or `"double"`.
-
-For pretrained models, DiffWave, BioDiffusion and TS-LDM encoders share the model's backbone, so training
-or changing that backbone also affects `get_model()`. DiffusionTS is constructed
-from the YAML Transformer's parameters and receives a separate copy of its
-current weights. For double pass, its additional layers are copied after loading
-weights. These are the Transformer's `model.*` weights, as in the finetuning YAML,
-not the EMA shadow weights.
-
+Use either `checkpoint_id` or local configuration/checkpoint paths. A local YAML
+without weights requires `pretrained=False`. The full architecture must match the
+checkpoint, including nested modules such as the TS-LDM VAE. Both Lightning
+`state_dict` checkpoints and raw state dictionaries are supported.

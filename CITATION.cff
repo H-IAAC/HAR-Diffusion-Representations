@@ -1,0 +1,78 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  Self-Supervised Representation Learning via Denoising
+  Diffusion Models for Smartphone Human Activity Recognition
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: César Ernesto Achahui Vilca
+    family-names: Achahui Vilca
+    email: c219967@dac.unicamp.br
+    name-particle: César
+    affiliation: >-
+      Hub for Artificial Intelligence and Cognitive
+      Architectures (H.IAAC), UNICAMP
+    orcid: 'https://orcid.org/0009-0004-9127-8928'
+  - given-names: Darlinne Hubert Palo Soto
+    family-names: Palo Soto
+    email: d264955@dac.unicamp.br
+    affiliation: >-
+      Hub for Artificial Intelligence and Cognitive
+      Architectures (H.IAAC), UNICAMP
+    orcid: 'https://orcid.org/0000-0002-9202-4012'
+  - given-names: Edson Borin
+    family-names: Borin
+    email: borin@unicamp.br
+    affiliation: >-
+      Hub for Artificial Intelligence and Cognitive
+      Architectures (H.IAAC), UNICAMP
+    orcid: 'https://orcid.org/0000-0003-1783-4231'
+  - given-names: Levy Boccato
+    family-names: Boccato
+    email: lboccato@unicamp.br
+    affiliation: >-
+      Hub for Artificial Intelligence and Cognitive
+      Architectures (H.IAAC), UNICAMP
+    orcid: 'https://orcid.org/0000-0001-9319-9829'
+  - given-names: Anderson Rocha
+    family-names: Rocha
+    email: arrocha@unicamp.br
+    affiliation: >-
+      Hub for Artificial Intelligence and Cognitive
+      Architectures (H.IAAC), UNICAMP
+    orcid: 'https://orcid.org/0000-0002-4236-8212'
+  - given-names: Marcelo da Silva Reis
+    family-names: da Silva Reis
+    email: msreis@unicamp.br
+    affiliation: >-
+      Hub for Artificial Intelligence and Cognitive
+      Architectures (H.IAAC), UNICAMP
+    orcid: 'https://orcid.org/0000-0002-3754-9115'
+repository-code: 'https://github.com/H-IAAC/HAR-Diffusion-Representations'
+repository: 'https://zenodo.org/records/23174382'
+abstract: >-
+  A benchmark framework evaluating unconditional Denoising
+  Diffusion Probabilistic Models (DDPMs) as self-supervised
+  representation learners for smartphone inertial Human
+  Activity Recognition (HAR). It investigates feature
+  extraction from four diffusion architectures
+  (BioDiffusion, DiffWave, DiffusionTS, and TS-LDM / Latent
+  Diffusion) across six standardized DAGHAR datasets,
+  without requiring activity labels during pretraining. The
+  repository provides training and evaluation
+  configurations, pretrained generators, finetuned
+  classifiers, and tools for extracting diffusion-based
+  features.
+keywords:
+  - 'Diffusion models '
+  - Representation learning
+  - Time series
+  - Inertial sensors
+  - Human activity recognition
+  - Self-supervised learning
+license: MIT

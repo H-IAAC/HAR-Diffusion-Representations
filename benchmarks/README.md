@@ -2,8 +2,19 @@
 
 Complete the [environment and dataset setup](../README.md#installation-and-datasets)
 first. This guide covers training, fine-tuning, evaluation and result collection.
-For checkpoint downloads or Python model/encoder access, use the
+For model loading and feature extraction, **start with Torch Hub** in the
+[main loading notebook, test_hubconf.ipynb](../test_hubconf.ipynb).
+The [extended Hub guide](notebooks/diffusion-model-loading-examples.ipynb)
+provides additional model-loading details.
+For local checkpoint files and custom YAMLs, use the
+[advanced adapter notebook](notebooks/diffusion-model-adapter-examples.ipynb).
+Checkpoint downloads are documented in the
 [checkpoint and model utilities guide](scripts/README.md).
+Torch Hub loads models; the scripts in this guide still handle training and evaluation.
+
+For synthetic signal generation with the four Hub-loaded models, see the
+[generation notebook](notebooks/diffusion-synthetic-data-generation.ipynb).
+Its sampler arguments follow the FID callbacks in `base_configs/pipelines/har/`.
 
 The experiments are provided as two **seed-42 base configurations**:
 
@@ -55,7 +66,7 @@ init_args:
   data_path: "/absolute/path/to/data/daghar/standardized_view/KuHar/"
 ```
 
-For the included Dev Container, use `/workspaces/Har-Diffusion-Representations/data/daghar/standardized_view/`
+For the included Dev Container, use `/workspaces/HAR-Diffusion-Representations/data/daghar/standardized_view/`
 as the dataset root. Data download does not update these configurations.
 The VAE data module must point to `All/`.
 

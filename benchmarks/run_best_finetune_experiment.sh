@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Set experiment parameters.
 cd "$SCRIPT_DIR"
-SEED=44
+SEED=42
 BASE_DIR="$SCRIPT_DIR/experiments"
 PATH_EXP="$BASE_DIR/best-models-seed-$SEED"
 export PYTHONPATH="$SCRIPT_DIR:$SCRIPT_DIR/..${PYTHONPATH:+:$PYTHONPATH}"

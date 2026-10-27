@@ -121,7 +121,7 @@ class DiffusionModelAdapter:
         # Full checkpoints include nested modules such as TS-LDM's VAE.
         # Build those modules without loading separate, possibly stale weights.
         architecture = _architecture_config(self.config)
-        if checkpoint_entry.get("stage") == "finetuned":
+        if checkpoint_entry.get("stage") == "classifier":
             args = architecture["init_args"]
             args["freeze_backbone"] = checkpoint_entry["freeze_backbone"]
             args["flatten"] = checkpoint_entry["flatten"]
@@ -138,6 +138,13 @@ class DiffusionModelAdapter:
         if model == "diffusionts":
             self._model.configure_model()
         if self.checkpoint_path is not None:
+            load_options = {}
+            if model == "biodiffusion" and checkpoint_entry.get("stage") == "classifier":
+                # Older classifiers saved the same BioDiffusion under these aliases.
+                load_options["keys_to_rename"] = {
+                    r"^diffusion_backbone\.": "backbone.",
+                    r"^backbone\.model\.": "backbone.backbone.model.",
+                }
             try:
                 FromPretrained(
                     model=self._model,
@@ -145,6 +152,7 @@ class DiffusionModelAdapter:
                     strict=True,
                     error_on_missing_keys=True,
                     ckpt_load_weights_only=weights_only,
+                    **load_options,
                 )
             except (RuntimeError, ValueError) as error:
                 raise ValueError(

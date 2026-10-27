@@ -2,168 +2,94 @@
 
 [Back to loading and download instructions](README.md)
 
-The published selection contains **25 pretrained checkpoints**, including the
-shared TS-LDM VAE, and **24 finetuned checkpoints in total**: six datasets for
-each of the four techniques. Finetuned checkpoints are selected by the best
-downstream accuracy per technique and dataset across evaluated configurations and seeds
-**42, 43, and 44**. See the [publication summary](README.md#published-checkpoint-selection).
+Use Torch Hub with the model/dataset ID and a separate `stage`.
+The full checkpoint ID is for `CheckpointManager` and `DiffusionModelAdapter`.
+Settings and download links below come from [models.yaml](config/models.yaml).
 
-The tables group the checkpoint IDs in [models.yaml](config/models.yaml) by model
-and training stage. Linked IDs point to their download URLs.
-
-## Reading the tables
-
-- Pass the exact checkpoint ID to `DiffusionModelAdapter` or `CheckpointManager`.
-- `enc25`, `enc50`, `enc75`, and `enc100` indicate encoder depth percentages.
-- `target_block` is the actual model-specific block index.
-- `diffusion_timestep` is the registered runtime value; some IDs contain `t0`
-  while the runtime value is `1`.
-- `freeze_backbone=true` means the backbone was frozen during finetuning;
-  `false` means full finetuning.
-- `—` denotes an unspecified value. Remote filenames may differ from IDs.
-
-## Models
-
-- [DiffWave](#diffwave)
-- [BioDiffusion](#biodiffusion)
-- [DiffusionTS](#diffusionts)
-- [TS-LDM](#ts-ldm)
-- [TS-LDM VAE](#ts-ldm-vae)
+The published selection has 25 generator checkpoints (including the VAE) and
+24 classifiers selected across seeds 42, 43 and 44. See the
+[publication summary](README.md#published-checkpoint-selection).
 
 ## DiffWave
 
-Model name: `diffwave`.
+Configurations: [generator YAML](../base_configs/models/train/diffwave_base.yaml) · [classifier YAML](../base_configs/models/finetune/diffwave_base_encoder.yaml).
 
-### Pretrained
-
-Base configuration: [diffwave_base.yaml](../base_configs/models/train/diffwave_base.yaml).
-
-| Dataset | Checkpoint ID |
-| --- | --- |
-| KH | [`diffwave-base-kh-pretrained`](https://zenodo.org/records/23174382/files/diffwave-kh-pretrained.ckpt) |
-| MS | [`diffwave-base-ms-pretrained`](https://zenodo.org/records/23174382/files/diffwave-ms-pretrained.ckpt) |
-| RW-Thigh | [`diffwave-base-rw-thigh-pretrained`](https://zenodo.org/records/23174382/files/diffwave-rw-thigh-pretrained.ckpt) |
-| RW-Waist | [`diffwave-base-rw-waist-pretrained`](https://zenodo.org/records/23174382/files/diffwave-rw-waist-pretrained.ckpt) |
-| UCI | [`diffwave-base-uci-pretrained`](https://zenodo.org/records/23174382/files/diffwave-uci-pretrained.ckpt) |
-| WISDM | [`diffwave-base-wisdm-pretrained`](https://zenodo.org/records/23174382/files/diffwave-wisdm-pretrained.ckpt) |
-
-### Finetuned
-
-Base configuration: [diffwave_base_encoder.yaml](../base_configs/models/finetune/diffwave_base_encoder.yaml).
-
-| Dataset | Checkpoint ID | `diffusion_timestep` | `target_block` | `pass_strategy` | `freeze_backbone` | `fc_input_dim` | `flatten` |
-| --- | --- | ---: | ---: | --- | --- | ---: | --- |
-| KH | [`diffwave-kh-t299-enc75-double-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffwave-kh-t299-enc3-double-freeze-finetuned.ckpt) | 299 | 22 | double | true | 64 | false |
-| MS | [`diffwave-ms-t0-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffwave-ms-t0-enc4-double-full-finetuned.ckpt) | 0 | 29 | double | false | 64 | false |
-| RW-Thigh | [`diffwave-rw-thigh-t0-enc50-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffwave-rw-thigh-t0-enc50-single-freeze-finetuned.ckpt) | 0 | 14 | single | true | 64 | false |
-| RW-Waist | [`diffwave-rw-waist-t99-enc50-single-full-finetuned`](https://zenodo.org/records/23174382/files/diffwave-rw-waist-t99-enc2-single-full-finetuned.ckpt) | 99 | 14 | single | false | 64 | false |
-| UCI | [`diffwave-uci-t299-enc75-single-full-finetuned`](https://zenodo.org/records/23174382/files/diffwave-uci-t299-enc3-single-full-finetuned.ckpt) | 299 | 22 | single | false | 64 | false |
-| WISDM | [`diffwave-wisdm-t0-enc100-single-full-finetuned`](https://zenodo.org/records/23174382/files/diffwave-wisdm-t0-enc4-single-full-finetuned.ckpt) | 0 | 29 | single | false | 64 | false |
+| Hub ID | Stage | Checkpoint ID / download | Timestep | Block | Pass | Frozen | FC input | Flatten |
+| --- | --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| `diffwave-kh` | `generator` | [`diffwave-kh-generator`](https://zenodo.org/records/23174382/files/diffwave-kh-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffwave-ms` | `generator` | [`diffwave-ms-generator`](https://zenodo.org/records/23174382/files/diffwave-ms-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffwave-rw-thigh` | `generator` | [`diffwave-rw-thigh-generator`](https://zenodo.org/records/23174382/files/diffwave-rw-thigh-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffwave-rw-waist` | `generator` | [`diffwave-rw-waist-generator`](https://zenodo.org/records/23174382/files/diffwave-rw-waist-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffwave-uci` | `generator` | [`diffwave-uci-generator`](https://zenodo.org/records/23174382/files/diffwave-uci-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffwave-wisdm` | `generator` | [`diffwave-wisdm-generator`](https://zenodo.org/records/23174382/files/diffwave-wisdm-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffwave-kh` | `classifier` | [`diffwave-kh-classifier`](https://zenodo.org/records/23174382/files/diffwave-kh-t299-enc75-double-freeze-finetuned.ckpt) | 299 | 22 | double | true | 64 | false |
+| `diffwave-ms` | `classifier` | [`diffwave-ms-classifier`](https://zenodo.org/records/23174382/files/diffwave-ms-t0-enc100-double-full-finetuned.ckpt) | 0 | 29 | double | false | 64 | false |
+| `diffwave-rw-thigh` | `classifier` | [`diffwave-rw-thigh-classifier`](https://zenodo.org/records/23174382/files/diffwave-rw-thigh-t0-enc50-single-freeze-finetuned.ckpt) | 0 | 14 | single | true | 64 | false |
+| `diffwave-rw-waist` | `classifier` | [`diffwave-rw-waist-classifier`](https://zenodo.org/records/23174382/files/diffwave-rw-waist-t99-enc50-single-full-finetuned.ckpt) | 99 | 14 | single | false | 64 | false |
+| `diffwave-uci` | `classifier` | [`diffwave-uci-classifier`](https://zenodo.org/records/23174382/files/diffwave-uci-t299-enc75-single-full-finetuned.ckpt) | 299 | 22 | single | false | 64 | false |
+| `diffwave-wisdm` | `classifier` | [`diffwave-wisdm-classifier`](https://zenodo.org/records/23174382/files/diffwave-wisdm-t0-enc100-single-full-finetuned.ckpt) | 0 | 29 | single | false | 64 | false |
 
 ## BioDiffusion
 
-Model name: `biodiffusion`.
+Configurations: [generator YAML](../base_configs/models/train/biodiffusion.yaml) · [classifier YAML](../base_configs/models/finetune/biodiffusion_encoder.yaml).
 
-### Pretrained
-
-Base configuration: [biodiffusion.yaml](../base_configs/models/train/biodiffusion.yaml).
-
-| Dataset | Checkpoint ID |
-| --- | --- |
-| KH | [`biodiffusion-kh-pretrained`](https://zenodo.org/records/23174382/files/biodiffusion-kh-pretrained.ckpt) |
-| MS | [`biodiffusion-ms-pretrained`](https://zenodo.org/records/23174382/files/biodiffusion-ms-pretrained.ckpt) |
-| RW-Thigh | [`biodiffusion-rw-thigh-pretrained`](https://zenodo.org/records/23174382/files/biodiffusion-rw-thigh-pretrained.ckpt) |
-| RW-Waist | [`biodiffusion-rw-waist-pretrained`](https://zenodo.org/records/23174382/files/biodiffusion-rw-waist-pretrained.ckpt) |
-| UCI | [`biodiffusion-uci-pretrained`](https://zenodo.org/records/23174382/files/biodiffusion-uci-pretrained.ckpt) |
-| WISDM | [`biodiffusion-wisdm-pretrained`](https://zenodo.org/records/23174382/files/biodiffusion-wisdm-pretrained.ckpt) |
-
-### Finetuned
-
-Base configuration: [biodiffusion_encoder.yaml](../base_configs/models/finetune/biodiffusion_encoder.yaml).
-
-| Dataset | Checkpoint ID | `diffusion_timestep` | `target_block` | `pass_strategy` | `freeze_backbone` | `fc_input_dim` | `flatten` |
-| --- | --- | ---: | ---: | --- | --- | ---: | --- |
-| KH | [`biodiffusion-kh-t0-enc75-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/biodiffusion-kh-t0-enc3-single-freeze-finetuned.ckpt) | 1 | 3 | single | true | 896 | true |
-| MS | [`biodiffusion-ms-t599-enc100-single-full-finetuned`](https://zenodo.org/records/23174382/files/biodiffusion-ms-t599-enc4-single-full-finetuned.ckpt) | 599 | 4 | single | false | 1792 | true |
-| RW-Thigh | [`biodiffusion-rw-thigh-t0-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/biodiffusion-rw-thigh-t0-enc4-double-full-finetuned.ckpt) | 1 | 4 | double | false | 1792 | true |
-| RW-Waist | [`biodiffusion-rw-waist-t99-enc75-single-full-finetuned`](https://zenodo.org/records/23174382/files/biodiffusion-rw-waist-t99-enc3-single-full-finetuned.ckpt) | 99 | 3 | single | false | 896 | true |
-| UCI | [`biodiffusion-uci-t899-enc50-single-full-finetuned`](https://zenodo.org/records/23174382/files/biodiffusion-uci-t899-enc2-single-full-finetuned.ckpt) | 899 | 2 | single | false | 960 | true |
-| WISDM | [`biodiffusion-wisdm-t399-enc100-single-full-finetuned`](https://zenodo.org/records/23174382/files/biodiffusion-wisdm-t399-enc4-single-full-finetuned.ckpt) | 399 | 4 | single | false | 1792 | true |
+| Hub ID | Stage | Checkpoint ID / download | Timestep | Block | Pass | Frozen | FC input | Flatten |
+| --- | --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| `biodiffusion-kh` | `generator` | [`biodiffusion-kh-generator`](https://zenodo.org/records/23174382/files/biodiffusion-kh-pretrained.ckpt) | — | — | — | — | — | — |
+| `biodiffusion-ms` | `generator` | [`biodiffusion-ms-generator`](https://zenodo.org/records/23174382/files/biodiffusion-ms-pretrained.ckpt) | — | — | — | — | — | — |
+| `biodiffusion-rw-thigh` | `generator` | [`biodiffusion-rw-thigh-generator`](https://zenodo.org/records/23174382/files/biodiffusion-rw-thigh-pretrained.ckpt) | — | — | — | — | — | — |
+| `biodiffusion-rw-waist` | `generator` | [`biodiffusion-rw-waist-generator`](https://zenodo.org/records/23174382/files/biodiffusion-rw-waist-pretrained.ckpt) | — | — | — | — | — | — |
+| `biodiffusion-uci` | `generator` | [`biodiffusion-uci-generator`](https://zenodo.org/records/23174382/files/biodiffusion-uci-pretrained.ckpt) | — | — | — | — | — | — |
+| `biodiffusion-wisdm` | `generator` | [`biodiffusion-wisdm-generator`](https://zenodo.org/records/23174382/files/biodiffusion-wisdm-pretrained.ckpt) | — | — | — | — | — | — |
+| `biodiffusion-kh` | `classifier` | [`biodiffusion-kh-classifier`](https://zenodo.org/records/23174382/files/biodiffusion-kh-t0-enc75-single-freeze-finetuned.ckpt) | 1 | 3 | single | true | 896 | true |
+| `biodiffusion-ms` | `classifier` | [`biodiffusion-ms-classifier`](https://zenodo.org/records/23174382/files/biodiffusion-ms-t599-enc100-single-full-finetuned.ckpt) | 599 | 4 | single | false | 1792 | true |
+| `biodiffusion-rw-thigh` | `classifier` | [`biodiffusion-rw-thigh-classifier`](https://zenodo.org/records/23174382/files/biodiffusion-rw-thigh-t0-enc100-double-full-finetuned.ckpt) | 1 | 4 | double | false | 1792 | true |
+| `biodiffusion-rw-waist` | `classifier` | [`biodiffusion-rw-waist-classifier`](https://zenodo.org/records/23174382/files/biodiffusion-rw-waist-t99-enc75-single-full-finetuned.ckpt) | 99 | 3 | single | false | 896 | true |
+| `biodiffusion-uci` | `classifier` | [`biodiffusion-uci-classifier`](https://zenodo.org/records/23174382/files/biodiffusion-uci-t899-enc50-single-full-finetuned.ckpt) | 899 | 2 | single | false | 960 | true |
+| `biodiffusion-wisdm` | `classifier` | [`biodiffusion-wisdm-classifier`](https://zenodo.org/records/23174382/files/biodiffusion-wisdm-t399-enc100-single-full-finetuned.ckpt) | 399 | 4 | single | false | 1792 | true |
 
 ## DiffusionTS
 
-Model name: `diffusionts`.
+Configurations: [generator YAML](../base_configs/models/train/diffusionts.yaml) · [classifier YAML](../base_configs/models/finetune/diffusionts_encoder.yaml).
 
-### Pretrained
-
-Base configuration: [diffusionts.yaml](../base_configs/models/train/diffusionts.yaml).
-
-| Dataset | Checkpoint ID |
-| --- | --- |
-| KH | [`diffusionts-kh-pretrained`](https://zenodo.org/records/23174382/files/diffusionts-kh-pretrained.ckpt) |
-| MS | [`diffusionts-ms-pretrained`](https://zenodo.org/records/23174382/files/diffusionts-ms-pretrained.ckpt) |
-| RW-Thigh | [`diffusionts-rw-thigh-pretrained`](https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-pretrained.ckpt) |
-| RW-Waist | [`diffusionts-rw-waist-pretrained`](https://zenodo.org/records/23174382/files/diffusionts-rw-waist-pretrained.ckpt) |
-| UCI | [`diffusionts-uci-pretrained`](https://zenodo.org/records/23174382/files/diffusionts-uci-pretrained.ckpt) |
-| WISDM | [`diffusionts-wisdm-pretrained`](https://zenodo.org/records/23174382/files/diffusionts-wisdm-pretrained.ckpt) |
-
-### Finetuned
-
-Base configuration: [diffusionts_encoder.yaml](../base_configs/models/finetune/diffusionts_encoder.yaml).
-
-| Dataset | Checkpoint ID | `diffusion_timestep` | `target_block` | `pass_strategy` | `freeze_backbone` | `fc_input_dim` | `flatten` |
-| --- | --- | ---: | ---: | --- | --- | ---: | --- |
-| KH | [`diffusionts-kh-t99-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-kh-t99-enc4-double-full-finetuned.ckpt) | 99 | 4 | double | false | 5760 | true |
-| KH | [`diffusionts-kh-t99-enc100-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-kh-t99-enc4-single-freeze-finetuned.ckpt) | 99 | 4 | single | true | 5760 | true |
-| MS | [`diffusionts-ms-t299-enc50-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-ms-t299-enc2-single-freeze-finetuned.ckpt) | 299 | 2 | single | true | 5760 | true |
-| MS | [`diffusionts-ms-t299-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-ms-t299-enc4-double-full-finetuned.ckpt) | 299 | 4 | double | false | 5760 | true |
-| RW-Thigh | [`diffusionts-rw-thigh-t499-enc100-double-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-t499-enc4-double-freeze-finetuned.ckpt) | 499 | 4 | double | true | 5760 | true |
-| RW-Thigh | [`diffusionts-rw-thigh-t899-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-t899-enc4-double-full-finetuned.ckpt) | 899 | 4 | double | false | 5760 | true |
-| RW-Waist | [`diffusionts-rw-waist-t0-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-rw-waist-t0-enc4-double-full-finetuned.ckpt) | 1 | 4 | double | false | 5760 | true |
-| RW-Waist | [`diffusionts-rw-waist-t599-enc100-double-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-rw-waist-t599-enc4-double-freeze-finetuned.ckpt) | 599 | 4 | double | true | 5760 | true |
-| UCI | [`diffusionts-uci-t0-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-uci-t0-enc4-double-full-finetuned.ckpt) | 1 | 4 | double | false | 5760 | true |
-| UCI | [`diffusionts-uci-t99-enc75-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-uci-t99-enc3-single-freeze-finetuned.ckpt) | 99 | 3 | single | true | 5760 | true |
-| WISDM | [`diffusionts-wisdm-t0-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-wisdm-t0-enc4-double-full-finetuned.ckpt) | 1 | 4 | double | false | 5760 | true |
-| WISDM | [`diffusionts-wisdm-t99-enc50-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/diffusionts-wisdm-t99-enc2-single-freeze-finetuned.ckpt) | 99 | 2 | single | true | 5760 | true |
+| Hub ID | Stage | Checkpoint ID / download | Timestep | Block | Pass | Frozen | FC input | Flatten |
+| --- | --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| `diffusionts-kh` | `generator` | [`diffusionts-kh-generator`](https://zenodo.org/records/23174382/files/diffusionts-kh-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffusionts-ms` | `generator` | [`diffusionts-ms-generator`](https://zenodo.org/records/23174382/files/diffusionts-ms-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffusionts-rw-thigh` | `generator` | [`diffusionts-rw-thigh-generator`](https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffusionts-rw-waist` | `generator` | [`diffusionts-rw-waist-generator`](https://zenodo.org/records/23174382/files/diffusionts-rw-waist-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffusionts-uci` | `generator` | [`diffusionts-uci-generator`](https://zenodo.org/records/23174382/files/diffusionts-uci-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffusionts-wisdm` | `generator` | [`diffusionts-wisdm-generator`](https://zenodo.org/records/23174382/files/diffusionts-wisdm-pretrained.ckpt) | — | — | — | — | — | — |
+| `diffusionts-kh` | `classifier` | [`diffusionts-kh-classifier`](https://zenodo.org/records/23174382/files/diffusionts-kh-t99-enc100-single-freeze-finetuned.ckpt) | 99 | 4 | single | true | 5760 | true |
+| `diffusionts-ms` | `classifier` | [`diffusionts-ms-classifier`](https://zenodo.org/records/23174382/files/diffusionts-ms-t299-enc100-double-full-finetuned.ckpt) | 299 | 4 | double | false | 5760 | true |
+| `diffusionts-rw-thigh` | `classifier` | [`diffusionts-rw-thigh-classifier`](https://zenodo.org/records/23174382/files/diffusionts-rw-thigh-t899-enc100-double-full-finetuned.ckpt) | 899 | 4 | double | false | 5760 | true |
+| `diffusionts-rw-waist` | `classifier` | [`diffusionts-rw-waist-classifier`](https://zenodo.org/records/23174382/files/diffusionts-rw-waist-t0-enc100-double-full-finetuned.ckpt) | 1 | 4 | double | false | 5760 | true |
+| `diffusionts-uci` | `classifier` | [`diffusionts-uci-classifier`](https://zenodo.org/records/23174382/files/diffusionts-uci-t0-enc100-double-full-finetuned.ckpt) | 1 | 4 | double | false | 5760 | true |
+| `diffusionts-wisdm` | `classifier` | [`diffusionts-wisdm-classifier`](https://zenodo.org/records/23174382/files/diffusionts-wisdm-t0-enc100-double-full-finetuned.ckpt) | 1 | 4 | double | false | 5760 | true |
 
 ## TS-LDM
 
-Model name: `ts_ldm`.
+Configurations: [generator YAML](../base_configs/models/train/ts_ldm.yaml) · [classifier YAML](../base_configs/models/finetune/ts_ldm_encoder.yaml).
 
-### Pretrained
-
-Base configuration: [ts_ldm.yaml](../base_configs/models/train/ts_ldm.yaml).
-
-| Dataset | Checkpoint ID |
-| --- | --- |
-| KH | [`ts_ldm-kh-pretrained`](https://zenodo.org/records/23174382/files/ts_ldm-kh-pretrained.ckpt) |
-| MS | [`ts_ldm-ms-pretrained`](https://zenodo.org/records/23174382/files/ts_ldm-ms-pretrained.ckpt) |
-| RW-Thigh | [`ts_ldm-rw-thigh-pretrained`](https://zenodo.org/records/23174382/files/ts_ldm-rw-thigh-pretrained.ckpt) |
-| RW-Waist | [`ts_ldm-rw-waist-pretrained`](https://zenodo.org/records/23174382/files/ts_ldm-rw-waist-pretrained.ckpt) |
-| UCI | [`ts_ldm-uci-pretrained`](https://zenodo.org/records/23174382/files/ts_ldm-uci-pretrained.ckpt) |
-| WISDM | [`ts_ldm-wisdm-pretrained`](https://zenodo.org/records/23174382/files/ts_ldm-wisdm-pretrained.ckpt) |
-
-### Finetuned
-
-Base configuration: [ts_ldm_encoder.yaml](../base_configs/models/finetune/ts_ldm_encoder.yaml).
-
-| Dataset | Checkpoint ID | `diffusion_timestep` | `target_block` | `pass_strategy` | `freeze_backbone` | `fc_input_dim` | `flatten` |
-| --- | --- | ---: | ---: | --- | --- | ---: | --- |
-| KH | [`ts_ldm-kh-t0-enc75-single-freeze-finetuned`](https://zenodo.org/records/23174382/files/ts_ldm-kh-t0-enc3-single-freeze-finetuned.ckpt) | 0 | 9 | single | true | 384 | true |
-| MS | [`ts_ldm-ms-t0-enc75-double-full-finetuned`](https://zenodo.org/records/23174382/files/ts_ldm-ms-t0-enc3-double-full-finetuned.ckpt) | 1 | 9 | double | false | 384 | true |
-| RW-Thigh | [`ts_ldm-rw-thigh-t0-enc50-single-full-finetuned`](https://zenodo.org/records/23174382/files/ts_ldm-rw-thigh-t0-enc2-single-full-finetuned.ckpt) | 1 | 6 | single | false | 512 | true |
-| RW-Waist | [`ts_ldm-rw-waist-t0-enc50-single-full-finetuned`](https://zenodo.org/records/23174382/files/ts_ldm-rw-waist-t0-enc2-single-full-finetuned.ckpt) | 1 | 6 | single | false | 512 | true |
-| UCI | [`ts_ldm-uci-t899-enc50-double-full-finetuned`](https://zenodo.org/records/23174382/files/ts_ldm-uci-t899-enc2-double-full-finetuned.ckpt) | 899 | 6 | double | false | 512 | true |
-| WISDM | [`ts_ldm-wisdm-t699-enc100-double-full-finetuned`](https://zenodo.org/records/23174382/files/ts_ldm-wisdm-t699-enc4-double-full-finetuned.ckpt) | 699 | 11 | double | false | 512 | true |
+| Hub ID | Stage | Checkpoint ID / download | Timestep | Block | Pass | Frozen | FC input | Flatten |
+| --- | --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| `ts_ldm-kh` | `generator` | [`ts_ldm-kh-generator`](https://zenodo.org/records/23174382/files/ts_ldm-kh-pretrained.ckpt) | — | — | — | — | — | — |
+| `ts_ldm-ms` | `generator` | [`ts_ldm-ms-generator`](https://zenodo.org/records/23174382/files/ts_ldm-ms-pretrained.ckpt) | — | — | — | — | — | — |
+| `ts_ldm-rw-thigh` | `generator` | [`ts_ldm-rw-thigh-generator`](https://zenodo.org/records/23174382/files/ts_ldm-rw-thigh-pretrained.ckpt) | — | — | — | — | — | — |
+| `ts_ldm-rw-waist` | `generator` | [`ts_ldm-rw-waist-generator`](https://zenodo.org/records/23174382/files/ts_ldm-rw-waist-pretrained.ckpt) | — | — | — | — | — | — |
+| `ts_ldm-uci` | `generator` | [`ts_ldm-uci-generator`](https://zenodo.org/records/23174382/files/ts_ldm-uci-pretrained.ckpt) | — | — | — | — | — | — |
+| `ts_ldm-wisdm` | `generator` | [`ts_ldm-wisdm-generator`](https://zenodo.org/records/23174382/files/ts_ldm-wisdm-pretrained.ckpt) | — | — | — | — | — | — |
+| `ts_ldm-kh` | `classifier` | [`ts_ldm-kh-classifier`](https://zenodo.org/records/23174382/files/ts_ldm-kh-t0-enc75-single-freeze-finetuned.ckpt) | 0 | 9 | single | true | 384 | true |
+| `ts_ldm-ms` | `classifier` | [`ts_ldm-ms-classifier`](https://zenodo.org/records/23174382/files/ts_ldm-ms-t0-enc75-double-full-finetuned.ckpt) | 1 | 9 | double | false | 384 | true |
+| `ts_ldm-rw-thigh` | `classifier` | [`ts_ldm-rw-thigh-classifier`](https://zenodo.org/records/23174382/files/ts_ldm-rw-thigh-t0-enc50-single-full-finetuned.ckpt) | 1 | 6 | single | false | 512 | true |
+| `ts_ldm-rw-waist` | `classifier` | [`ts_ldm-rw-waist-classifier`](https://zenodo.org/records/23174382/files/ts_ldm-rw-waist-t0-enc50-single-full-finetuned.ckpt) | 1 | 6 | single | false | 512 | true |
+| `ts_ldm-uci` | `classifier` | [`ts_ldm-uci-classifier`](https://zenodo.org/records/23174382/files/ts_ldm-uci-t899-enc50-double-full-finetuned.ckpt) | 899 | 6 | double | false | 512 | true |
+| `ts_ldm-wisdm` | `classifier` | [`ts_ldm-wisdm-classifier`](https://zenodo.org/records/23174382/files/ts_ldm-wisdm-t699-enc100-double-full-finetuned.ckpt) | 699 | 11 | double | false | 512 | true |
 
 ## TS-LDM VAE
 
-Model name: `ts_ldm_vae`.
+Configurations: [generator YAML](../base_configs/models/train/ts_ldm_vae.yaml).
 
-### Pretrained
-
-Base configuration: [ts_ldm_vae.yaml](../base_configs/models/train/ts_ldm_vae.yaml).
-
-| Dataset | Checkpoint ID |
-| --- | --- |
-| All | `ts_ldm_vae-all-pretrained` |
+| Hub ID | Stage | Checkpoint ID / download | Timestep | Block | Pass | Frozen | FC input | Flatten |
+| --- | --- | --- | ---: | ---: | --- | --- | ---: | --- |
+| `ts_ldm_vae-all` | `generator` | [`ts_ldm_vae-all-generator`](https://zenodo.org/records/23174382/files/ts_ldm_vae-all-pretrained.ckpt) | — | — | — | — | — | — |

@@ -10,7 +10,7 @@ set -e
 # -----------------------------------------------------------------------------
 echo "🎈 Installing extra benchmark dependencies"
 
-# pip install -r /workspaces/Har-Diffusion-Representations/requirements.txt
+# pip install -r /workspaces/HAR-Diffusion-Representations/requirements.txt
 
 # pip3 install opencv-python-headless
 
@@ -35,7 +35,7 @@ python -m pip install --user \
 
 # 4. Install project dependencies
 python -m pip install \
-    -r /workspaces/Har-Diffusion-Representations/requirements.txt
+    -r /workspaces/HAR-Diffusion-Representations/requirements.txt
 
 # 5. Install compatible Numba and llvmlite
 python -m pip install --user \
@@ -59,7 +59,7 @@ sed -i '/^\s*PS1.*\\w/s/\\w/\\W/g' ~/.bashrc
 # data/ is mounted at /workspaces/data by devcontainer.json.
 # Convenience symlink for shared runs (if mounted)
 if [ -d "/workspaces/shared/runs" ]; then
-    ln -sf "/workspaces/shared/runs" /workspaces/Har-Diffusion-Representations/shared_runs
+    ln -sf "/workspaces/shared/runs" /workspaces/HAR-Diffusion-Representations/shared_runs
 fi
 
 echo "Done 🎉 🎈"

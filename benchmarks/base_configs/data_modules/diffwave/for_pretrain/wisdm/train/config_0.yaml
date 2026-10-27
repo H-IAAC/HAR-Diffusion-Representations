@@ -1,6 +1,6 @@
 class_path: minerva.data.data_modules.har.MultiModalHARSeriesDataModule
 init_args:
-  data_path: "/workspaces/Har-Diffusion-Representations/data/daghar/standardized_view/WISDM/"
+  data_path: "/workspaces/HAR-Diffusion-Representations/data/daghar/standardized_view/WISDM/"
   feature_prefixes: ["accel-x", "accel-y", "accel-z", "gyro-x", "gyro-y", "gyro-z"]
   label: "standard activity code"
   features_as_channels: True

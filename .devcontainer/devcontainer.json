@@ -1,11 +1,11 @@
 {
-    "workspaceFolder": "/workspaces/Har-Diffusion-Representations",
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/Har-Diffusion-Representations,type=bind",
+    "workspaceFolder": "/workspaces/HAR-Diffusion-Representations",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/HAR-Diffusion-Representations,type=bind",
     "containerUser": "vscode",
     "build": {
         "dockerfile": "Dockerfile"
     },
-    "postStartCommand": "/workspaces/Har-Diffusion-Representations/.devcontainer/post_start.sh",
+    "postStartCommand": "/workspaces/HAR-Diffusion-Representations/.devcontainer/post_start.sh",
     "mounts": [
         "source=${localWorkspaceFolder}/data,target=/workspaces/data,type=bind"
     ],
