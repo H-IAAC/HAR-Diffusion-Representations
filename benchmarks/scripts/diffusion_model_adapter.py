@@ -145,6 +145,12 @@ class DiffusionModelAdapter:
                     r"^diffusion_backbone\.": "backbone.",
                     r"^backbone\.model\.": "backbone.backbone.model.",
                 }
+            elif model == "diffwave" and checkpoint_entry.get("stage") == "classifier":
+                # Legacy classifiers saved a duplicate bare backbone alongside the encoder.
+                load_options["filter_keys"] = [
+                    r"^(?!backbone\.(init_conv|residual_layer|final_conv|global_emb)\.)"
+                ]
+                load_options["keys_to_rename"] = {r"^diffusion_backbone\.": "backbone."}
             try:
                 FromPretrained(
                     model=self._model,
