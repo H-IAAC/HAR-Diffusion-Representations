@@ -151,6 +151,10 @@ class DiffusionModelAdapter:
                     r"^(?!backbone\.(init_conv|residual_layer|final_conv|global_emb)\.)"
                 ]
                 load_options["keys_to_rename"] = {r"^diffusion_backbone\.": "backbone."}
+            elif model == "ts_ldm" and checkpoint_entry.get("stage") == "classifier":
+                # Keep the encoder's backbone and backbone2, dropping the old unwrapped copy.
+                load_options["filter_keys"] = [r"^(?!backbone\.(?!backbone2?\.))"]
+                load_options["keys_to_rename"] = {r"^diffusion_backbone\.": "backbone."}
             try:
                 FromPretrained(
                     model=self._model,
